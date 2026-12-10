@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "Crystal_Zoo_Beats_Free_Local_Database.zip"
+      - "NoorTilesAndroid.zip"
       - ".github/workflows/android-apk.yml"
 
 permissions:
@@ -25,17 +25,20 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: android-actions/setup-android@v3
-      - name: Extract game source
+      - name: Extract uploaded Android project
         run: |
-          test -f Crystal_Zoo_Beats_Free_Local_Database.zip
+          test -f NoorTilesAndroid.zip || {
+            echo "::error::Upload NoorTilesAndroid.zip to the repository root."
+            exit 1
+          }
           mkdir -p game-source
-          unzip -q Crystal_Zoo_Beats_Free_Local_Database.zip -d game-source
-          if [ -f game-source/package.json ]; then
+          unzip -q NoorTilesAndroid.zip -d game-source
+          if [ -f game-source/NoorTilesAndroid/package.json ]; then
+            echo "SOURCE_DIR=game-source/NoorTilesAndroid" >> "$GITHUB_ENV"
+          elif [ -f game-source/package.json ]; then
             echo "SOURCE_DIR=game-source" >> "$GITHUB_ENV"
-          elif [ -f game-source/crystal_work/package.json ]; then
-            echo "SOURCE_DIR=game-source/crystal_work" >> "$GITHUB_ENV"
           else
-            echo "::error::package.json not found in archive"
+            echo "::error::package.json not found in NoorTilesAndroid.zip"
             exit 1
           fi
       - name: Install and prepare Android
