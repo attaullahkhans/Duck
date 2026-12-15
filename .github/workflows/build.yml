@@ -27,7 +27,7 @@ jobs:
           for f in icon-only.png icon-foreground.png icon-background.png splash.png; do if [ -f "$f" ]; then cp "$f" assets/; fi; done
           if [ -f assets/splash.png ]; then cp assets/splash.png assets/splash-dark.png; fi
           cat > package.json <<'JSON'
-          {"name":"ducktrail","version":"1.0.0","private":true,"dependencies":{"@capacitor-community/admob":"^6.0.0","@capacitor-firebase/authentication":"^6.0.0","@capacitor/android":"^6.0.0","@capacitor/app":"^6.0.0","@capacitor/core":"^6.0.0"},"devDependencies":{"@capacitor/assets":"^3.0.5","@capacitor/cli":"^6.0.0","esbuild":"^0.24.0"}}
+          {"name":"ducktrail","version":"1.0.0","private":true,"dependencies":{"@capacitor-community/admob":"^6.0.0","@capacitor-firebase/authentication":"^6.0.0","firebase":"^10.9.0","@capacitor/android":"^6.0.0","@capacitor/app":"^6.0.0","@capacitor/core":"^6.0.0"},"devDependencies":{"@capacitor/assets":"^3.0.5","@capacitor/cli":"^6.0.0","esbuild":"^0.24.0"}}
           JSON
           cat > capacitor.config.json <<'JSON'
           {"appId":"com.ducktrail.game","appName":"Ducktrail","webDir":"www","backgroundColor":"#4a22a8","plugins":{"FirebaseAuthentication":{"providers":["google.com"],"skipNativeAuth":true}}}
