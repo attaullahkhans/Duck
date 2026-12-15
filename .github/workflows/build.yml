@@ -9,11 +9,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
@@ -22,7 +22,7 @@ jobs:
           mkdir -p www assets
           cp index.html www/index.html
           cp admob-config.js www/admob-config.js
-          echo "::warning::This is a test APK and uses Google's demo ad units. Use the Play Store workflow for live ads."
+          echo "::notice::This is a test APK and uses Google's demo ad units. Use the Play Store workflow for live ads."
           for f in duck.png quack.mp3 piano.mp3; do if [ -f "$f" ]; then cp "$f" www/; fi; done
           for f in icon-only.png icon-foreground.png icon-background.png splash.png; do if [ -f "$f" ]; then cp "$f" assets/; fi; done
           if [ -f assets/splash.png ]; then cp assets/splash.png assets/splash-dark.png; fi
@@ -57,7 +57,7 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Ducktrail-Test-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
