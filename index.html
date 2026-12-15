@@ -1,0 +1,544 @@
+5px solid #fff6;background:rgba(255,255,255,.1);font-size:30px}.fl small{display:block;font-size:12px}
+#hero{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
+#hero span{font-size:min(72vw,46vh);filter:blur(7px) drop-shadow(0 0 30px rgba(255,255,255,.5));opacity:.55;animation:jelly 2.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes jelly{0%,100%{transform:scale(1,1)}20%{transform:scale(.88,1.14)}40%{transform:scale(1.12,.88)}60%{transform:scale(.95,1.06)}80%{transform:scale(1.04,.97)}}
+.btn{width:min(300px,82vw);padding:10px 12px;margin:6px 0;font-size:clamp(16px,4.4vw,20px);border-radius:16px}
+.scr.on .btn.big{font-size:clamp(20px,5.8vw,26px);padding:12px}
+h2{font-size:clamp(24px,7vw,30px)}
+h1{font-size:clamp(30px,9vw,48px)}
+.card{width:min(340px,88vw);padding:10px 14px}.card b{font-size:clamp(16px,4.6vw,20px)}
+.mode{width:min(340px,88vw);padding:12px 14px}.mode b{font-size:clamp(20px,6vw,24px)}.mode .mi{font-size:40px}.mode small{font-size:14px}
+.row,.days,#fgrid{width:min(340px,88vw)}
+#lcard{width:min(320px,86vw)}#lem{font-size:72px}#lw{font-size:36px}.opt{width:68px;height:68px;font-size:30px}
+.qp{width:min(320px,86vw);padding:18px;box-sizing:border-box}.qp .btn{width:100%}
+input[type=text]{width:min(300px,82vw);padding:10px;font-size:18px}
+#coins,#giftb{font-size:18px;padding:6px 12px}
+.seg span{padding:5px 10px;font-size:15px}
+.gem{width:clamp(48px,14vw,76px)}
+.scr{padding-left:14px;padding-right:14px;box-sizing:border-box}
+.ad{width:min(300px,82vw)}
+h1,#stitle{filter:drop-shadow(3px 0 0 #3b1a5a) drop-shadow(-3px 0 0 #3b1a5a) drop-shadow(0 3px 0 #3b1a5a) drop-shadow(0 -3px 0 #3b1a5a) drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.gem2{line-height:1.1;font-size:64px;animation:fl 3s ease-in-out infinite;margin-top:2vh}.gem2 img{height:clamp(64px,19vw,96px);display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.gridw{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;width:min(420px,94vw);margin-bottom:12px}
+.lt{position:relative;border-radius:16px;padding:18px 3px 6px;text-align:center;background:linear-gradient(160deg,hsl(var(--h) 85% 62%),hsl(calc(var(--h) + 40) 75% 36%));border:2px solid rgba(255,255,255,.75);box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7);animation:cardin .4s both;overflow:hidden;min-width:0}
+.lt .n{position:absolute;top:2px;left:7px;font:400 13px 'Lilita One',sans-serif;font-style:normal;text-shadow:0 1px 2px #0008}
+.lt em{position:absolute;top:1px;right:5px;font-size:14px;font-style:normal}
+.lt .e{display:block;font-size:clamp(28px,9vw,40px);line-height:1.1}
+.lt small{display:block;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;text-shadow:0 1px 2px #0008}
+.lt .st{font-size:11px;margin-top:2px;min-height:14px}.lt .sm{font-size:10px}
+.lt.boss{border-color:#ffd66b;box-shadow:0 0 16px #ffd66b,0 5px 12px rgba(0,0,0,.4)}
+.lt.lock{filter:grayscale(.85) brightness(.7)}
+.lt.sil::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:swp 3s ease-in-out infinite}
+.lt.shake{animation:shk .4s}.lt.buy{animation:buy .6s}
+.lt:active{transform:scale(.95)}
+.map-world-title{margin:0 0 3px;color:#fff0a8;font:700 clamp(20px,6vw,27px) 'Lilita One',sans-serif;text-shadow:0 0 14px #ffe483aa}
+.map-track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:94px;gap:0;width:min(420px,94vw);margin:8px auto 24px;isolation:isolate}
+.map-track .trail{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+.map-track .trail-shadow{fill:none;stroke:#693d72;stroke-width:24;stroke-linecap:round;stroke-linejoin:round;opacity:.78}
+.map-track .trail-line{fill:none;stroke:#ffca79;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #ffcf75aa)}
+.map-track .trail-dash{fill:none;stroke:#fff3d0;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round;opacity:.9}
+.map-node{position:relative;z-index:1;justify-self:center;align-self:center;width:78px;height:82px;padding:12px 3px 4px;border:3px solid #fff2b3;border-radius:44% 44% 48% 48%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(circle at 35% 22%,#fff8,#ffffff22 27%,transparent 55%),linear-gradient(145deg,#ff83c8,#b4359c 52%,#6d2a91);box-shadow:0 5px 0 #572463,0 9px 14px #0008,inset 0 2px 3px #fff9;cursor:pointer;animation:mapPop .35s both;transition:transform .15s,filter .15s;overflow:visible}
+.map-node .n{position:absolute;top:-7px;left:-5px;width:23px;height:23px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffe88e,#f49f39);color:#633b13;font:700 13px 'Lilita One',sans-serif;font-style:normal;text-shadow:none;box-shadow:0 2px 4px #0008}
+.map-node em{position:absolute;top:-12px;right:-7px;font-size:21px;font-style:normal;filter:drop-shadow(0 2px 2px #351332)}
+.map-node .e{font-size:31px;line-height:1}.map-node small{max-width:70px;font:700 9px Fredoka,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 1px 2px #54234a}
+.map-node .st{height:13px;margin-top:1px;font:700 10px Fredoka,sans-serif;color:#fff5ba;text-shadow:0 1px 2px #0008}.map-node .sm{font-size:10px;margin:0 1px}
+.map-node.active{background:radial-gradient(circle at 35% 20%,#fff9,transparent 45%),linear-gradient(145deg,#8ff16b,#27a84d 55%,#087d55);border-color:#eaffb2;box-shadow:0 0 0 4px #77f28c44,0 0 25px #82ff9c,0 5px 0 #12643d;animation:mapPop .35s both,mapGlow 1.5s ease-in-out infinite alternate}
+.map-node.cleared{background:radial-gradient(circle at 35% 22%,#fff8,#ffffff22 27%,transparent 55%),linear-gradient(145deg,#77dcff,#278bc7 55%,#2652a7);border-color:#c9f6ff;box-shadow:0 5px 0 #20477c,0 8px 15px #0007,inset 0 2px 3px #fff9}
+.map-node.lock{filter:grayscale(.8) brightness(.68);opacity:.8}.map-node.boss{width:88px;height:90px;border-radius:38%;background:radial-gradient(circle at 35% 22%,#fff8,transparent 40%),linear-gradient(145deg,#ffd66d,#ee8039 52%,#af3d4d);border-color:#fff1a6;box-shadow:0 0 18px #ffd66b99,0 6px 0 #813b36}
+.map-node:active{transform:scale(.92)}
+@keyframes mapPop{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mapGlow{to{filter:brightness(1.18);transform:translateY(-3px)}}
+.scr.on .btn.big{animation:btnin .5s both,jig 3s ease-in-out .6s infinite,halo 3s ease-in-out .6s infinite}
+.btn.big::after{animation:swp 3s ease-in-out infinite}
+@keyframes jig{0%,70%,100%{transform:scale(1)}78%{transform:scale(1.12) rotate(-3deg)}86%{transform:scale(.97) rotate(3deg)}93%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Responsive game shell and luminous Quran learning cards */
+:root{--glass:rgba(8,18,42,.88);--glow:#ffe483;--purple:#7e5cff}
+.scr{padding-top:calc(env(safe-area-inset-top,0px) + 76px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+#menu{padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+#top{position:fixed;top:calc(env(safe-area-inset-top,0px) + 9px);left:auto;right:12px;width:auto;z-index:51;justify-content:flex-end;gap:8px}
+#top{display:none}
+#coins{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:92px;z-index:51;min-width:72px;text-align:center;cursor:pointer}
+#giftb{display:none}
+#moreBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 9px);right:12px;z-index:51;border:1px solid #fff8;border-radius:18px;padding:8px 12px;color:#fff;font:700 16px Fredoka,sans-serif;background:linear-gradient(145deg,#7966ff,#4233b7);box-shadow:0 0 20px #7966ff88}
+#back{z-index:51;top:calc(env(safe-area-inset-top,0px) + 9px);left:12px}
+#pbtn{z-index:51;top:calc(env(safe-area-inset-top,0px) + 9px);left:50%}
+.mode{width:min(440px,94vw);min-height:84px;padding:16px 18px;background:linear-gradient(125deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 38%,rgba(0,0,0,.25)),linear-gradient(125deg,#5736bd,#16488e 55%,#057b88);border-color:#fff9;box-shadow:0 0 18px #7fe0ff66,0 10px 26px #0008,inset 0 1px #fff9;cursor:pointer}
+.mode b{font:700 clamp(20px,5.7vw,27px) Fredoka,sans-serif;letter-spacing:.02em}.mode small{font:500 clamp(13px,3.7vw,16px) Fredoka,sans-serif}.mode .mi{font-size:clamp(36px,10vw,48px);filter:drop-shadow(0 0 11px #fff)}
+.mode.prophet-mode{background:linear-gradient(120deg,#30135d,#6d32a8 45%,#147d9a);border-color:#ffec9b;box-shadow:0 0 10px #fff,0 0 30px #c596ff,0 0 55px #7fe0ff55,inset 0 0 22px #fff3;animation:modeGlow 2.5s ease-in-out infinite alternate,cardin .5s both}
+@keyframes modeGlow{to{box-shadow:0 0 16px #fff,0 0 38px #ffd66b,0 0 72px #9d67ff77,inset 0 0 32px #fff5}}
+.mode-list{width:100%;display:grid;justify-items:center;gap:4px}
+#prophets,#prophetDetail,#more,#howto,#rating{background:radial-gradient(ellipse at 50% 0%,#342673 0,#111834 45%,#060e20 100%)}
+.prophet-intro{max-width:720px;text-align:center;margin:-2px auto 12px;color:#f5eaff;font:500 15px/1.65 Fredoka,sans-serif}
+.prophet-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:min(820px,96vw);margin:6px auto 12px}
+.prophet-tab{min-width:0;padding:9px 3px;border-radius:13px;text-align:center;border:1px solid #d5c7ff88;background:linear-gradient(150deg,#57449a,#18244c);font:700 clamp(11px,3vw,15px) Fredoka,sans-serif;cursor:pointer}
+.prophet-tab.sel{background:linear-gradient(140deg,#fff0a8,#e7a82e,#8c51db);color:#27133f;box-shadow:0 0 18px #ffe483}
+#prophetCards{width:min(900px,96vw);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;padding:5px 4px 25px}
+.prophet-card{position:relative;overflow:hidden;min-height:164px;padding:16px;border-radius:22px;border:1px solid #fff9;background:linear-gradient(145deg,#182c5aee,#31205eee 58%,#0b6970dd);box-shadow:0 0 18px #7ce9ff44,inset 0 0 22px #fff1;cursor:pointer;animation:cardin .45s both}
+.prophet-card::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 50% 50%,#ffe48344,transparent 48%);animation:prophetAura 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes prophetAura{to{transform:translate(15%,8%) scale(1.15);opacity:.55}}
+.prophet-card>*{position:relative}.prophet-card h3{margin:0 0 7px;font:700 22px Fredoka,sans-serif;color:#fff2aa;text-shadow:0 0 15px #ffe483}.prophet-card p{margin:0;color:#f8f2ff;font:500 14px/1.65 Fredoka,sans-serif}.prophet-refs{display:block;margin-top:9px;color:#9ceeff;font:600 12px Fredoka,sans-serif}
+.prophet-detail-card{width:min(820px,95vw);padding:clamp(15px,4vw,28px);border-radius:26px;border:1px solid #fff9;background:linear-gradient(155deg,#15264ff2,#29184bf2);box-shadow:0 0 32px #8a6cff66,inset 0 0 24px #ffec9b18;overflow-wrap:anywhere}
+.prophet-detail-card h2{text-align:center;margin:0 0 14px}.prophet-detail-card h3{font:700 18px Fredoka,sans-serif;color:#ffe483;margin:15px 0 5px}.prophet-detail-card p,.prophet-detail-card li{font:500 16px/1.9 'Noto Nastaliq Urdu',Amiri,serif;color:#fff;direction:rtl;text-align:right}
+.qref{display:inline-block;margin:4px 3px;padding:4px 9px;border:1px solid #92eaffaa;border-radius:12px;color:#b6f5ff;text-decoration:none;font:600 12px Fredoka,sans-serif;direction:ltr}
+.quran-map-head{width:min(520px,96vw);text-align:center;margin:5px auto 10px;padding:12px;border:1px solid #fff7;border-radius:18px;background:linear-gradient(120deg,#321b68,#12546b);box-shadow:0 0 24px #8f68ff55;color:#fff2b0;font:700 16px Fredoka,sans-serif}
+.quran-track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:88px;width:min(480px,96vw);margin:5px auto 24px;isolation:isolate}
+.quran-track .trail{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.quran-track .trail-shadow{fill:none;stroke:#141f3f;stroke-width:24;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.quran-track .trail-line{fill:none;stroke:#d3a95a;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #ffe48399)}
+.quran-track .trail-dash{fill:none;stroke:#fff3d0;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round;opacity:.9}
+.quran-node{position:relative;z-index:1;justify-self:center;align-self:center;width:78px;height:78px;padding:10px 2px 4px;border:3px solid #fff1ae;border-radius:45%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;background:radial-gradient(circle at 35% 20%,#fff9,transparent 45%),linear-gradient(145deg,#8b58ee,#4e319e 58%,#263578);box-shadow:0 5px 0 #25235e,0 8px 14px #0009,inset 0 2px 3px #fff8;cursor:pointer;animation:mapPop .35s both;transition:transform .15s,filter .15s}
+.quran-node .qn{position:absolute;top:-7px;left:-6px;width:24px;height:24px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#fff1a2,#f0a334);color:#563613;font:700 13px 'Lilita One',sans-serif;box-shadow:0 2px 4px #0008}
+.quran-node .qe{font-size:27px;line-height:1}.quran-node small{max-width:72px;margin-top:3px;font:700 9px/1.1 Fredoka,sans-serif;white-space:normal;color:#fff;text-shadow:0 1px 3px #211443}
+.quran-node.current{background:radial-gradient(circle at 35% 20%,#fff9,transparent 45%),linear-gradient(145deg,#aaff83,#29aa61 58%,#0a705f);box-shadow:0 0 0 4px #8bffc544,0 0 25px #8cffb0,0 5px 0 #12643d;animation:mapPop .35s both,mapGlow 1.5s ease-in-out infinite alternate}
+.quran-node.read{background:radial-gradient(circle at 35% 20%,#fff8,transparent 45%),linear-gradient(145deg,#7de8ff,#288ac5 58%,#364ca3);border-color:#c9f6ff;box-shadow:0 5px 0 #20477c,0 8px 15px #0007,inset 0 2px 3px #fff8}
+.quran-node:active{transform:scale(.92)}
+@media(max-width:360px){.quran-track{grid-auto-rows:80px}.quran-node{width:68px;height:70px}.quran-node small{max-width:64px;font-size:8px}}
+.responsive-form{width:min(440px,94vw);padding:clamp(14px,4vw,24px);border-radius:25px;border:1px solid #fff8;background:linear-gradient(145deg,#182c57ef,#211946ef);box-shadow:0 0 24px #7fe0ff44;overflow:visible}
+.responsive-form input,.responsive-form select{width:100%!important;min-width:0;margin:7px 0!important;padding:13px 14px!important;border:1px solid #c8d6ff!important;border-radius:14px!important;background:#07152bef!important;color:#fff!important;font:500 16px Fredoka,sans-serif!important;outline:none}
+.responsive-form input:focus{border-color:#ffe483!important;box-shadow:0 0 0 3px #ffe48333,0 0 18px #ffe48355}
+#profile input[type=text],#profile input[type=email],#profile input[type=password]{width:min(100%,420px)!important;min-width:0;padding:12px 14px!important;border:1px solid #c8d6ff!important;border-radius:14px!important;background:#07152bef!important;color:#fff!important;font:500 16px Fredoka,sans-serif!important;text-align:left!important}
+#login input[type=email],#login input[type=password],#login input[type=text]{width:100%!important;min-width:0;text-align:left!important}
+#avatar{max-width:100%;margin:8px auto 4px}
+#profile .seg{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#profile .seg span{flex:1 1 90px;text-align:center;min-width:0}
+#profile .btn{max-width:100%;white-space:normal}.profile-card{width:min(470px,95vw);padding:clamp(14px,4vw,24px);border-radius:28px;border:1px solid #fff8;background:linear-gradient(145deg,#122c54ef,#251845f2);box-shadow:0 0 26px #7fe0ff44}
+#moreGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(500px,94vw);margin:10px auto}
+.more-item{min-height:76px;border:1px solid #fff8;border-radius:18px;background:linear-gradient(140deg,#253f7d,#5333a0);color:#fff;font:700 17px Fredoka,sans-serif;box-shadow:0 0 17px #7e5cff55;cursor:pointer}
+#countdown{position:fixed;inset:0;z-index:15;display:none;align-items:center;justify-content:center;background:#07112d88;color:#fff;font:700 clamp(70px,25vw,140px) 'Lilita One',sans-serif;text-shadow:0 0 20px #fff,0 0 55px #ffe483;pointer-events:none}
+#countdown.on{display:flex;animation:countPop .75s ease both}@keyframes countPop{from{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.18)}to{opacity:0;transform:scale(.9)}}
+.demo-stage{position:relative;width:min(390px,92vw);height:min(48vh,350px);overflow:hidden;border:2px solid #fff9;border-radius:26px;background:linear-gradient(#185da1,#291956 65%,#301a66);box-shadow:0 0 30px #7ce9ff66}
+.demo-runner{position:absolute;bottom:20px;left:12%;font-size:46px;animation:runner 3.1s linear infinite}.demo-obstacle{position:absolute;bottom:75px;font-size:40px;animation:obstacle 3.1s linear infinite}.demo-obstacle.o1{left:42%}.demo-obstacle.o2{left:74%;animation-delay:1.4s}@keyframes runner{50%{transform:translateY(-34px) rotate(7deg)}to{left:82%}}@keyframes obstacle{from{transform:translateX(260px)}to{transform:translateX(-310px)}}
+.instruction{width:min(430px,94vw);text-align:center;font:500 16px/1.6 Fredoka,sans-serif;color:#f5eeff;margin:10px 0}
+.rate-stars{display:flex;gap:8px;font-size:42px;color:#777}.rate-stars span{cursor:pointer}.rate-stars span.on{color:#ffe483;text-shadow:0 0 15px #ffd66b}
+@media(max-width:520px){.prophet-tabs{gap:4px}.prophet-tab{padding:8px 1px}.prophet-detail-card p,.prophet-detail-card li{font-size:15px}.mode{min-height:76px;padding:12px}.scr{padding-left:12px;padding-right:12px}#back{width:40px;height:40px}}
+@media(max-height:620px){#menu .gem2{display:none}#menu h1{margin:2vh 0}.mode{min-height:68px}.prophet-card{min-height:140px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f8ff"/><stop offset=".5" stop-color="#3aa7e0"/><stop offset="1" stop-color="#1d4fa0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#e2b350"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs></svg>
+<div id="hero"><span></span></div>
+<div id="load"><div id="strips"><i></i><i></i><i></i><i></i><i></i></div><div id="stitle">Ducktrail</div><div id="ground"></div><div id="duck"><img id="dimg" src="duck.png" alt="" onerror="this.replaceWith(document.createTextNode('🦆'))"></div><div id="qb">Quack!</div><div id="ltxt">Loading your game…</div><div id="lbar"><i id="lb2"></i></div><div id="sbot"></div></div>
+<div id="hud"><span id="sc">0</span><span id="lv">♥♥♥</span></div><div id="combo"></div><div id="pg"><i id="pgi"></i><b class="ps s1" style="left:20%">★</b><b class="ps s2" style="left:40%">★</b><b class="ps s3" style="left:60%">★</b><b class="ps s4" style="left:80%">★</b><b class="ps s5" style="left:100%">★</b></div><div id="pbtn" onclick="pause()">⏸</div><div id="back" onclick="goBack()"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="cap"></div>
+
+<div class="scr on" id="menu">
+ <svg id="cover" viewBox="0 0 400 160" preserveAspectRatio="none"><path d="M0 70 Q70 20 150 66 T300 50 T400 62 V160 H0Z" fill="#2fa86b" opacity=".75"/><path d="M0 105 Q90 60 190 100 T400 90 V160 H0Z" fill="#1d7c4d"/><path d="M0 135 Q100 105 220 132 T400 125 V160 H0Z" fill="#14553a"/><g fill="#0d3b28"><path d="M40 112l10-26 10 26z"/><path d="M62 118l8-20 8 20z"/><path d="M330 108l10-28 10 28z"/><path d="M352 116l8-22 8 22z"/></g></svg>
+ <div class="gem2"><img src="duck.png" alt="" onerror="this.replaceWith(document.createTextNode('🦆'))"></div>
+  <h1><span class="l1">ZOO PIANO</span><span class="l2" id="ht">Ducktrail</span></h1><p class="ar">Run, tap and play! 🐠🦜🦁🐄🐧</p>
+  <div class="btn main big" id="startBtn">🎮 Start</div><div class="btn b-user" id="who">Sign in</div>
+</div>
+<div class="scr" id="modes"><h2>Choose your mode</h2>
+  <div class="mode-list"><div class="mode prophet-mode" data-go="prophets"><div class="mi">🌙</div><div><b>Quran Prophets</b><small>25 prophets · roadmaps · Urdu stories</small></div></div>
+  <div class="mode m1" data-go="levels"><div class="mi">🎮</div><div><b>Play</b><small>100 animal levels · bosses</small></div></div>
+  <div class="mode m2" data-go="learn"><div class="mi">📚</div><div><b>Learn</b><small>ABC · اردو with sounds</small></div></div>
+  <div class="mode m4" data-go="howto"><div class="mi">🏃</div><div><b>How to Play</b><small>Watch the runner demo and learn controls</small></div></div></div>
+ <div class="btn" data-go="menu">⬅ Back</div></div>
+ <div class="scr" id="prophets"><h2>چراغِ ہدایت · Quran Prophets</h2><p class="prophet-intro">قرآنِ کریم کے واقعات کے روشن راستے پر چلیں۔ ہر نمبر ایک منتخب واقعہ ہے؛ اسے دبائیں اور اردو خلاصہ اور قرآنی حوالے دیکھیں۔ انبیاء کی تصویریں نہیں دکھائی گئیں۔</p><div class="prophet-tabs" id="prophetTabs"><button class="prophet-tab sel" data-kind="road">🗺️ واقعات کا راستہ</button><button class="prophet-tab" data-kind="qisas">📖 قصص</button><button class="prophet-tab" data-kind="signs">✨ نشانیاں</button><button class="prophet-tab" data-kind="words">💬 اقوال و دعا</button></div><div id="prophetRoad"></div><div id="prophetCards"></div><div class="btn" data-go="modes">Back</div></div>
+ <div class="scr" id="prophetDetail"><div id="prophetDetailBody" class="prophet-detail-card"></div><div class="btn" data-go="prophets">⬅ تمام انبیاء</div></div>
+ <div class="scr" id="howto"><h2>How to Play</h2><div class="demo-stage"><span class="demo-runner">🦆</span><span class="demo-obstacle o1">🎹</span><span class="demo-obstacle o2">🎵</span></div><p class="instruction">Tap the falling crystal tiles in the four lanes to play notes. Keep a streak, hold long tiles until their glow finishes, and avoid missing tiles. Move your finger between lanes just like an endless runner.</p><div class="btn main big" id="howStart">Got it · choose a mode</div><div class="btn" data-go="menu">Back</div></div>
+ <div class="scr" id="more"><h2>More</h2><div id="moreGrid"><button class="more-item" id="giftAction">🎁 Daily gift</button><button class="more-item" data-go="settings">⚙️ Settings</button><button class="more-item" data-go="ranks">🏆 Leaderboard</button><button class="more-item" id="profileAction">👤 Profile</button><button class="more-item" data-go="howto">🏃 How to play</button><button class="more-item" id="musicAction">🔊 Music: On</button><button class="more-item" data-go="rating">⭐ Rate game</button><button class="more-item" id="quitAction">⏻ Quit game</button></div><div class="btn" data-go="menu">Back</div></div>
+ <div class="scr" id="rating"><h2>Rate Ducktrail</h2><p class="instruction">How much fun was your run?</p><div class="rate-stars" id="rateStars"><span data-rate="1">★</span><span data-rate="2">★</span><span data-rate="3">★</span><span data-rate="4">★</span><span data-rate="5">★</span></div><div class="btn main" id="rateSend">Send rating</div><div class="btn" data-go="more">Back</div></div>
+<div class="scr" id="learn"><h2>Learn</h2><div class="seg" id="ltab"><span data-v="en" class="sel">ABC</span><span data-v="ur">اردو</span></div>
+ <div class="pbar" style="margin-top:12px"><i id="lp"></i></div><small id="lcnt"></small>
+ <div id="lcard"><div id="lem"></div><div id="lw"></div></div><div id="lopts"></div>
+ <div style="display:flex;gap:10px"><div class="btn" id="lprev" style="width:auto;padding:10px 24px">◀</div><div class="btn" id="lhear" style="width:auto;padding:10px 24px">🔊</div><div class="btn" id="lnext" style="width:auto;padding:10px 24px">▶</div></div>
+ <div class="btn" data-go="modes">Back</div></div>
+ <div class="scr" id="login"><div class="responsive-form"><h2>Welcome!</h2><div style="font-size:64px;animation:fl 2s ease-in-out infinite;text-align:center">🦆</div>
+  <small style="margin:6px 0">Choose a player name</small><input type="text" id="uname" maxlength="14" placeholder="✍ Player name">
+  <input type="email" id="uemail" autocomplete="email" placeholder="✉ Email address" style="width:min(320px,86vw);padding:12px;margin-top:10px;border-radius:10px;border:2px solid var(--gold);background:#071a2bdd;color:var(--ivory);font:18px Fredoka,sans-serif;text-align:center;user-select:text">
+  <input type="password" id="upass" autocomplete="current-password" placeholder="🔒 Password (6+ characters)" style="width:min(320px,86vw);padding:12px;margin-top:8px;border-radius:10px;border:2px solid var(--gold);background:#071a2bdd;color:var(--ivory);font:18px Fredoka,sans-serif;text-align:center;user-select:text">
+ <div class="btn main" id="ugoogle" style="margin-top:12px">Continue with Google</div><div class="btn" id="usignin">Sign in with email</div><div class="btn" id="uregister">Create account</div>
+  <div class="btn" id="ucont">Continue as guest</div><small id="authnote" style="max-width:310px;text-align:center;opacity:.8">Guest progress is saved on this device. Email accounts can sign in on another device.</small></div></div>
+ <div class="scr" id="profile"><div class="profile-card"><h2>My profile</h2><div id="avatar" onclick="$('#pic').click()"><span id="avt">🦆</span></div><small>Tap to choose a photo</small><input type="file" id="pic" accept="image/*" hidden>
+ <input type="text" id="pname" maxlength="14" placeholder="Player name" style="margin-top:10px">
+ <div class="lbl">Country</div><div class="btn" id="cbtn" style="margin:4px 0">🏳️ Choose country</div>
+ <div class="lbl">Age</div><div class="seg" id="age" style="flex-wrap:wrap;justify-content:center"><span data-v="u8">Under 8</span><span data-v="8-12">8-12</span><span data-v="13-17">13-17</span><span data-v="18+">18+</span></div>
+ <div class="lbl">Gender</div><div class="seg" id="gen"><span data-v="boy">👦 Boy</span><span data-v="girl">👧 Girl</span><span data-v="other">🙂 Other</span></div>
+  <div class="btn main" id="psave" style="margin-top:16px">Save profile</div></div></div>
+<div class="scr" id="flags" style="z-index:9;background:#020a14f4"><h2>Select your country</h2><div id="fgrid"></div><div class="btn" id="fclose">Close</div></div>
+<div class="scr" id="pausep" style="z-index:12;background:#020a14dd;justify-content:center"><div class="qp"><h2>Paused</h2><div class="btn main" id="pres">▶ Resume</div><div class="btn b-set" id="prst">↻ Restart</div><div class="btn b-quit" id="pq">✖ Quit level</div></div></div>
+ <div class="scr" id="levels"><h2>🗺️ Ducktrail Map</h2><div id="lc" class="stars"></div><div id="list"></div><div class="btn" data-go="modes">Back</div></div>
+<div class="scr" id="ranks"><svg class="tro" viewBox="0 0 80 80"><path d="M20 8h40v18c0 14-9 24-20 24S20 40 20 26z" fill="url(#g2)" stroke="#fff" stroke-width="2"/><path d="M20 14H8c0 14 6 20 16 22M60 14h12c0 14-6 20-16 22" fill="none" stroke="#ffd66b" stroke-width="4"/><rect x="35" y="50" width="10" height="12" fill="#e2b350"/><rect x="24" y="62" width="32" height="10" rx="3" fill="url(#g2)" stroke="#fff" stroke-width="2"/></svg><h2>Top players</h2><div id="board"></div><p style="opacity:.75;text-align:center;max-width:300px">Your best scores sync to the global leaderboard when you are signed in.</p><div class="btn" data-go="menu">Back</div></div>
+<div class="scr" id="settings"><h2>Settings</h2>
+ <div class="row">Music volume<input type="range" id="vol" min="0" max="1" step=".05"></div>
+ <div class="row">Speed<div class="seg" id="spd"><span data-v=".85">Slow</span><span data-v="1">Normal</span><span data-v="1.2">Fast</span></div></div>
+ <div class="row">Theme<div class="seg" id="thm"><span data-v="emerald">Emerald</span><span data-v="night">Night</span><span data-v="sand">Sand</span></div></div>
+ <div class="row" style="flex-direction:column;gap:8px">Splash &amp; logo<input type="text" id="sptitle" maxlength="14" placeholder="Title (Ducktrail)"><input type="text" id="spbot" maxlength="40" placeholder="Bottom text"><div class="seg" id="sppre" style="flex-wrap:wrap;justify-content:center"><span data-v="0">Sunset</span><span data-v="1">Ocean</span><span data-v="2">Candy</span><span data-v="3">Forest</span><span data-v="4">Neon</span></div></div>
+ <div class="row" style="flex-direction:column;gap:8px">Background music<div class="seg" style="flex-wrap:wrap;justify-content:center"><span id="cmu">🎵 Upload my song</span><span id="cmr">Use default</span></div><small id="cmt" style="opacity:.8"></small><input type="file" id="cmf" accept="audio/*" hidden></div>
+ <div class="row" style="flex-direction:column;gap:8px">Season<div class="seg" id="sea" style="flex-wrap:wrap;justify-content:center"><span data-v="auto">Auto</span><span data-v="winter">❄ Winter</span><span data-v="summer">☀ Summer</span><span data-v="rainy">🌧 Rainy</span><span data-v="autumn">🍂 Autumn</span></div></div>
+ <div class="row">Vibration<div class="seg" id="hap"><span data-v="1">On</span><span data-v="0">Off</span></div></div>
+ <div class="btn" id="privacyOptions">Privacy choices</div>
+ <div class="btn" data-go="menu">Back</div></div>
+<div class="scr" id="over"><svg class="tro" viewBox="0 0 80 80"><path d="M20 8h40v18c0 14-9 24-20 24S20 40 20 26z" fill="url(#g2)" stroke="#fff" stroke-width="2"/><path d="M20 14H8c0 14 6 20 16 22M60 14h12c0 14-6 20-16 22" fill="none" stroke="#ffd66b" stroke-width="4"/><rect x="35" y="50" width="10" height="12" fill="#e2b350"/><rect x="24" y="62" width="32" height="10" rx="3" fill="url(#g2)" stroke="#fff" stroke-width="2"/></svg><h2 id="ot">Finished</h2><div class="stars" id="os" style="font-size:44px"></div><p id="osc" style="font-size:26px"></p><div class="btn main" id="dbl">🎬 Double coins · watch ad</div>
+ <div class="btn main big" id="next">▶ Next level</div><div class="btn main" id="rev">🎬 Watch ad · continue</div><div class="btn main" id="again">Play again</div><div class="btn" data-go="levels">⬅ Levels</div><div class="btn" data-go="menu">🏠 Home</div><div class="btn" data-go="ranks">Leaderboard</div></div>
+<div class="scr" id="gift" style="z-index:6;background:#020a14ee;justify-content:center"></div>
+ <div class="scr" id="quit" style="z-index:52;background:#020a14ee;justify-content:center"><div class="qp"><div class="qe">🥺🐧</div><h2>Leave the zoo?</h2><p style="margin:0 0 12px">Your animals will miss you!</p><div class="btn b-set" id="qno">Stay &amp; play</div><div class="btn" id="qrate">⭐ Rate this game</div><div class="btn b-quit" id="qyes">Quit</div></div></div>
+<div id="toast"></div>
+<div id="inter"><div>Ad<br><span id="icnt">3</span></div></div>
+ <div id="countdown"></div><div id="top"><span id="coins">🐾 0</span><button id="moreBtn" aria-label="More options">☰ More</button></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="./ducktrail-native-config.js"></script>
+<script src="./admob-config.js"></script>
+<script src="./admob-plugin.js"></script>
+<script>
+const $=s=>document.querySelector(s),cv=$('#c'),g=cv.getContext('2d');
+const S=JSON.parse(localStorage.getItem('noor')||'{}');
+S.sea??='auto';S.st??='Ducktrail';S.sb??='Made with ♥ for animal lovers';S.pre??=0;S.coins??=0;S.vol??=.7;S.spd??=1;S.thm??='emerald';S.hap??=1;S.mute??=0;S.name??='';S.stars??={};S.board??=[];S.games??=0;
+const save=()=>{try{localStorage.setItem('noor',JSON.stringify(S))}catch(e){}};
+const FB='https://duck-1e2ac-default-rtdb.firebaseio.com';
+const firebaseConfig={apiKey:'AIzaSyBV70jC_BDYObusk5FQNjFJxYFOR8fhEIU',authDomain:'duck-1e2ac.firebaseapp.com',databaseURL:FB,projectId:'duck-1e2ac',storageBucket:'duck-1e2ac.firebasestorage.app',messagingSenderId:'202119808234',appId:'1:202119808234:web:7c34124c1db21fa4fb0393'};
+let fbAuth=null,fbDb=null,fbUser=null,fbBoot=Promise.resolve(null);
+try{firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.database();fbAuth.onAuthStateChanged(user=>{fbUser=user||null;if(user){S.uid=user.uid;save();if(S.name)$('#who').textContent='👤 '+S.name}else fbBoot=fbAuth.signInAnonymously().then(c=>c.user).catch(e=>{console.warn('Firebase anonymous auth failed',e);return null})})}catch(e){console.warn('Firebase could not initialize',e)}
+const WORLDS=[
+{n:'Ocean',k:'bubble',c:['#03304a','#0b7a99'],h:'#06506b',a:['🐠','🐟','🐡','🐙','🦀','🐬','🐳','🦈','🐢','🦑','🦐','🐚','🦞','🐋','🐧','🐊','🐸','🦆','🦢','🐌']},
+{n:'Sky',k:'air',c:['#2a6fd6','#bfe3ff'],h:'#5fa86a',a:['🐦','🦜','🦅','🦉','🦆','🦢','🦩','🐥','🐔','🦃','🦚','🐤','🐓','🦇','🐝','🦋','🐞','🦗','🐧','🐣']},
+{n:'Jungle',k:'fall',c:['#0b3d1e','#4f9a3a'],h:'#14532d',a:['🦁','🐯','🐘','🦒','🦓','🐒','🦍','🐆','🦏','🦛','🐊','🐍','🐼','🐨','🦘','🐪','🦌','🐗','🐅','🦎']},
+{n:'Farm',k:'fall',c:['#f0a54a','#ffe7a8'],h:'#7a9d3f',a:['🐄','🐖','🐑','🐓','🐴','🐐','🐇','🦆','🐕','🐈','🐁','🦃','🐎','🐂','🐏','🐩','🐀','🐹','🐰','🐮']},
+{n:'Arctic',k:'fall',c:['#10264a','#8fc7e8'],h:'#e8f4fb',a:['🐻','🦊','🐺','🦌','🐇','🦉','🐧','🐪','🦂','🦎','🐫','🐍','🦅','🐢','🦔','🦨','🐘','🦏','🐃','🦙']}];
+const LEVELS=[];WORLDS.forEach((w,wi)=>w.a.forEach((e,k)=>{const i=wi*20+k,len=22+Math.floor(i*.42);LEVELS.push({n:w.n+' '+(k+1),w:wi,e,bpm:76+Math.round(i*.95),seed:i*7+3,len,star:[len*20,len*50,len*95]})}));
+const PROPHETS=[
+{n:'Adam',u:'آدم علیہ السلام',road:'پہلے انسان و نبی؛ توبہ اور ہدایت کا سبق۔',qisas:'اللہ نے آدم کو پیدا کیا، علم عطا کیا، پھر توبہ قبول فرمائی۔',signs:'آدمؑ کو چیزوں کے نام سکھائے گئے۔',words:'توبہ کے کلمات: اے ہمارے رب، ہم نے اپنی جانوں پر ظلم کیا؛ اگر تو ہمیں نہ بخشے تو ہم نقصان اٹھائیں گے۔',refs:'2:30-39,7:19-27'},
+{n:'Idris',u:'ادریس علیہ السلام',road:'سچائی اور صبر؛ قرآن انہیں بلند مقام والا کہتا ہے۔',qisas:'قرآن ان کے حالات کی تفصیل نہیں دیتا۔',signs:'خاص معجزہ قرآن میں بیان نہیں ہوا۔',words:'قرآن میں ان کی سچائی اور صبر کی تعریف ہے۔',refs:'19:56-57,21:85-86'},
+{n:'Nuh',u:'نوح علیہ السلام',road:'طویل دعوت، کشتی، سیلاب اور اہلِ ایمان کی نجات۔',qisas:'انہوں نے اپنی قوم کو مسلسل اللہ کی طرف بلایا؛ کشتی اور سیلاب کا واقعہ قرآن میں ہے۔',signs:'کشتی اور طوفان کا واقعہ بطور نشانی بیان ہوا۔',words:'اے میرے رب، میں مغلوب ہوں، پس میری مدد فرما۔ (مفہوم)',refs:'11:25-49,26:105-122,54:9-15'},
+{n:'Hud',u:'ہود علیہ السلام',road:'قومِ عاد کو توحید اور تقویٰ کی دعوت۔',qisas:'قوم نے تکبر کیا؛ ہودؑ اور ایمان والوں کو اللہ نے بچایا۔',signs:'خاص معجزہ قرآن میں تفصیل سے بیان نہیں ہوا۔',words:'میں اپنا بھروسا اللہ پر رکھتا ہوں؛ وہی میرا اور تمہارا رب ہے۔ (مفہوم)',refs:'7:65-72,11:50-60'},
+{n:'Salih',u:'صالح علیہ السلام',road:'قومِ ثمود، اونٹنی کی نشانی، اور نافرمانی کا انجام۔',qisas:'صالحؑ نے قوم کو اونٹنی کے حق کا خیال رکھنے کی تنبیہ کی۔',signs:'اللہ کی اونٹنی کو واضح نشانی کہا گیا۔',words:'اللہ کی زمین میں فساد نہ کرو۔ (مفہوم)',refs:'7:73-79,11:61-68,26:141-159'},
+{n:'Ibrahim',u:'ابراہیم علیہ السلام',road:'توحید کی دعوت، آزمائشیں، ہجرت، بیت اللہ کی تعمیر۔',qisas:'بتوں پر سوال، آگ کا واقعہ، قربانی کی آزمائش، اور اسماعیلؑ کے ساتھ بیت اللہ کی بنیادیں بلند کرنا قرآن میں ہیں۔',signs:'اللہ نے آگ کو ابراہیمؑ کے لیے ٹھنڈا اور سلامتی بنایا۔',words:'اے میرے رب، مجھے نماز قائم کرنے والا بنا اور میری اولاد میں سے بھی۔ (مفہوم)',refs:'6:74-83,14:35-41,21:51-71,2:124-129,37:99-111',details:[['ابتدائی دعوت','ابراہیمؑ نے اپنے والد اور قوم کو بت پرستی پر غور کرنے کی دعوت دی۔ سورج، چاند اور ستاروں کے ڈوبنے سے واضح کیا کہ ڈوب جانے والی چیز رب نہیں ہو سکتی۔','6:74-83,19:41-48'],['بتوں کے سامنے سوال','انہوں نے بتوں کو توڑا، بڑے بت کو چھوڑا، اور قوم کو سوچنے پر آمادہ کیا کہ جو بول نہیں سکتے وہ عبادت کے لائق کیسے ہوں گے۔','21:51-67'],['آگ میں ڈالے جانا','قوم نے انہیں آگ میں ڈالنے کا فیصلہ کیا، مگر اللہ نے حکم دیا کہ آگ ابراہیمؑ کے لیے ٹھنڈی اور سلامتی بن جائے۔','21:68-70'],['ہجرت اور دعا','ابراہیمؑ نے اپنے رب کی طرف ہجرت اور مکہ کے امن و نماز کے لیے دعا کی۔','14:35-41,29:26'],['قربانی کی آزمائش اور بیت اللہ','قرآن ایک بیٹے کی قربانی کی آزمائش بیان کرتا ہے مگر اس مقام پر بیٹے کا نام نہیں لیتا؛ بعد میں ابراہیمؑ اور اسماعیلؑ کو بیت اللہ کی بنیادیں اٹھاتے دکھاتا ہے۔','37:100-111,2:125-129']]},
+{n:'Lut',u:'لوط علیہ السلام',road:'اپنی قوم کو پاکیزگی، عدل اور اللہ کی اطاعت کی دعوت۔',qisas:'فرشتوں کی آمد اور اہلِ ایمان کی نجات کا ذکر ہے۔',signs:'قوم پر عذاب اور لوطؑ کے گھرانے کی نجات بیان ہوئی۔',words:'میں تمہارے عمل سے بیزار ہوں۔ (مفہوم)',refs:'7:80-84,11:77-83,26:160-175'},
+{n:'Ismail',u:'اسماعیل علیہ السلام',road:'وعدے کے سچے، صبر کرنے والے؛ بیت اللہ کی تعمیر میں شریک۔',qisas:'ابراہیمؑ کے ساتھ کعبہ کی بنیادیں بلند کیں؛ قربانی کے خواب والے بیٹے کا نام قرآن اس مقام پر نہیں بتاتا۔',signs:'قرآن انہیں صادق الوعد اور رسول و نبی کہتا ہے۔',words:'ابا جان، آپ کو جو حکم ملا ہے اسے کیجیے؛ اللہ نے چاہا تو آپ مجھے صبر کرنے والوں میں پائیں گے۔ (مفہوم)',refs:'19:54-55,2:127-129,37:102-107'},
+{n:'Ishaq',u:'اسحاق علیہ السلام',road:'ابراہیمؑ کو بشارت؛ یعقوبؑ کے والد اور نبی۔',qisas:'فرشتوں نے ابراہیمؑ کو اسحاقؑ اور ان کے بعد یعقوبؑ کی بشارت دی۔',signs:'بڑھاپے میں اولاد کی بشارت کو رحمت و نشانی کے طور پر بیان کیا گیا۔',words:'اسحاقؑ کا کوئی مفصل قول قرآن میں نقل نہیں ہوا۔',refs:'11:69-73,15:51-56,37:112-113'},
+{n:'Yaqub',u:'یعقوب علیہ السلام',road:'صبر، خاندان پر شفقت، اور اللہ سے امید۔',qisas:'یوسفؑ کی جدائی میں صبر کیا اور اللہ کی رحمت سے ناامید نہ ہوئے۔',signs:'یوسفؑ کی قمیص سے بینائی لوٹنے کا واقعہ قرآن میں ہے۔',words:'میں اپنا دکھ اور غم صرف اللہ کے سامنے بیان کرتا ہوں۔ (مفہوم)',refs:'12:16-18,12:83-87,12:93-98'},
+{n:'Yusuf',u:'یوسف علیہ السلام',road:'خواب، کنواں، آزمائش، قید، تعبیرِ خواب، اور خاندان کا ملاپ۔',qisas:'سورۂ یوسف میں ان کا قصہ مسلسل بیان ہوا ہے۔',signs:'خوابوں کی تعبیر کا علم اللہ کی عطا سے ملا۔',words:'اے میرے رب، قید مجھے اس کام سے زیادہ پسند ہے جس کی طرف یہ بلاتے ہیں۔ (مفہوم)',refs:'12:4-101'},
+{n:'Ayyub',u:'ایوب علیہ السلام',road:'تکلیف میں دعا، صبر، اور اللہ کی رحمت۔',qisas:'ایوبؑ نے اپنے رب سے تکلیف دور کرنے کی دعا کی؛ اللہ نے رحمت فرمائی۔',signs:'اللہ نے تکلیف دور کی اور اہل و عیال عطا فرمائے۔',words:'مجھے تکلیف پہنچی ہے اور تو سب سے بڑھ کر رحم کرنے والا ہے۔ (مفہوم)',refs:'21:83-84,38:41-44'},
+{n:'Shuayb',u:'شعیب علیہ السلام',road:'مدین کو ناپ تول میں انصاف اور توحید کی دعوت۔',qisas:'انہوں نے قوم کو کم تولنے اور زمین میں فساد سے روکا۔',signs:'قرآن ان کی قوم کے انجام اور اہلِ ایمان کی نجات بتاتا ہے۔',words:'میری توفیق صرف اللہ سے ہے؛ اسی پر بھروسا اور اسی کی طرف رجوع ہے۔ (مفہوم)',refs:'7:85-93,11:84-95'},
+{n:'Musa',u:'موسیٰ علیہ السلام',road:'دریا میں صندوق، فرعون کا محل، مدین، وحی، فرعون سے مقابلہ، سمندر کی راہ۔',qisas:'موسیٰؑ کی زندگی کے متعدد مراحل کئی سورتوں میں بیان ہوئے ہیں۔',signs:'عصا، روشن ہاتھ، سمندر کا راستہ، اور بنی اسرائیل کی نجات۔',words:'ہرگز نہیں؛ میرا رب میرے ساتھ ہے، وہ مجھے راستہ دکھائے گا۔ (مفہوم)',refs:'20:9-36,28:7-35,26:52-68,7:103-137',details:[['شیرخوار موسیٰؑ','اللہ نے موسیٰؑ کی والدہ کو بچے کو دودھ پلانے اور خطرہ ہو تو دریا میں ڈالنے کی ہدایت کی، ساتھ واپسی کا وعدہ فرمایا۔ فرعون کے گھرانے نے انہیں اٹھایا، پھر اللہ نے انہیں ماں کے پاس لوٹا دیا۔','28:7-13'],['مدین کا سفر','مصر سے نکلنے کے بعد موسیٰؑ مدین پہنچے، دو عورتوں کے جانوروں کو پانی پلانے میں مدد کی، اور کچھ مدت وہاں رہے۔','28:14-28'],['نبوت اور نشانیاں','وادیِ طویٰ میں اللہ نے انہیں مخاطب کیا اور فرعون کے پاس جانے کا حکم دیا۔ عصا اور روشن ہاتھ نشانیوں میں شامل ہیں۔','20:9-36,7:103-108'],['فرعون کے سامنے دعوت','موسیٰؑ اور ہارونؑ نے فرعون کو اللہ کی بندگی اور بنی اسرائیل کو آزاد کرنے کی دعوت دی۔ جادوگروں نے نشانی دیکھی تو سجدے میں گر کر ایمان لائے۔','20:42-73,7:109-126'],['سمندر کا راستہ','پیچھا کرنے والے لشکر کے سامنے موسیٰؑ نے اللہ پر بھروسا ظاہر کیا؛ اللہ کے حکم سے سمندر پھٹ گیا اور بنی اسرائیل کو نجات ملی۔','26:52-68'],['بنی اسرائیل کے واقعات','طور پر میقات، الواح، منّ و سلویٰ اور بچھڑے کی آزمائش سمیت بنی اسرائیل کے متعدد واقعات قرآن میں ہیں۔','7:142-154,2:57-61,20:83-98']]},
+{n:'Harun',u:'ہارون علیہ السلام',road:'موسیٰؑ کے بھائی، مددگار اور بنی اسرائیل کے نبی۔',qisas:'موسیٰؑ نے اپنی زبان کی گرہ کے لیے مدد مانگی اور ہارونؑ کو معاون بنانے کی دعا کی۔',signs:'قرآن ان کی نبوت اور موسیٰؑ کی مدد کو نمایاں کرتا ہے۔',words:'اے میری ماں کے بیٹے، میری داڑھی اور سر نہ پکڑو؛ مجھے ڈر تھا کہ بنی اسرائیل میں پھوٹ نہ پڑ جائے۔ (مفہوم)',refs:'20:29-36,20:90-94,7:142-151'},
+{n:'Dhul-Kifl',u:'ذوالکفل علیہ السلام',road:'صبر اور صالحین میں شمار کیے گئے۔',qisas:'قرآن ان کے حالات کی تفصیل نہیں دیتا۔',signs:'خاص معجزہ قرآن میں بیان نہیں ہوا۔',words:'قرآن ان کا صبر اور نیک لوگوں میں شمار ہونا بتاتا ہے۔',refs:'21:85-86,38:48'},
+{n:'Dawud',u:'داؤد علیہ السلام',road:'حکمت، فیصلہ، عبادت اور زبور۔',qisas:'طالوت کے لشکر میں جالوت کے مقابلے کے بعد اللہ نے داؤدؑ کو بادشاہی اور حکمت عطا کی۔',signs:'پہاڑ اور پرندے ان کے ساتھ تسبیح کرتے؛ لوہا ان کے لیے نرم کیا گیا۔',words:'فیصلے میں حق کے ساتھ فیصلہ کرو اور خواہش کی پیروی نہ کرو۔ (مفہوم)',refs:'2:251,21:78-80,34:10-11,38:17-26'},
+{n:'Sulayman',u:'سلیمان علیہ السلام',road:'حکومت، شکرگزاری، پرندوں کی سمجھ اور ملکہ سبا کا واقعہ۔',qisas:'چیونٹی، ہدہد اور سبا کی ملکہ کے ساتھ واقعات قرآن میں ہیں۔',signs:'ہوا اور جنوں کو ان کے حکم کے تابع کیا گیا؛ پرندوں کی بولی سمجھتے تھے۔',words:'اے میرے رب، مجھے توفیق دے کہ تیری نعمت کا شکر ادا کروں۔ (مفہوم)',refs:'27:15-44,34:12-14,38:30-40'},
+{n:'Ilyas',u:'الیاس علیہ السلام',road:'اپنی قوم کو بعل کی عبادت چھوڑ کر اللہ کی بندگی کی دعوت۔',qisas:'قرآن ان کی دعوت اور چنے ہوئے بندوں میں شمولیت کا ذکر کرتا ہے۔',signs:'خاص معجزہ قرآن میں تفصیل سے بیان نہیں ہوا۔',words:'کیا تم بعل کو پکارتے ہو اور بہترین خالق کو چھوڑتے ہو؟ (مفہوم)',refs:'37:123-132,6:85-86'},
+{n:'Al-Yasa',u:'الیسع علیہ السلام',road:'اللہ کے چنے ہوئے نیک بندوں میں شمار۔',qisas:'قرآن ان کے قصے کی تفصیل بیان نہیں کرتا۔',signs:'خاص معجزہ قرآن میں بیان نہیں ہوا۔',words:'قرآن ان کا نام نیک اور منتخب بندوں میں لیتا ہے۔',refs:'6:86,38:48'},
+{n:'Yunus',u:'یونس علیہ السلام',road:'آزمائش، اندھیروں میں دعا، اور اللہ کی طرف رجوع۔',qisas:'مچھلی کے پیٹ میں دعا کے بعد اللہ نے نجات دی؛ ان کی قوم ایمان لائی۔',signs:'اللہ نے انہیں غم سے نجات دی اور قوم کو مہلت دی۔',words:'تیرے سوا کوئی معبود نہیں؛ تو پاک ہے، میں ہی خطاکاروں میں تھا۔ (مفہوم)',refs:'21:87-88,37:139-148,10:98'},
+{n:'Zakariya',u:'زکریا علیہ السلام',road:'خاموش دعا، بڑھاپے میں بیٹے یحییٰؑ کی بشارت۔',qisas:'مریمؑ کے پاس رزق دیکھ کر دعا کی؛ فرشتوں نے یحییٰؑ کی بشارت دی۔',signs:'بڑھاپے میں بیٹے کی بشارت دی گئی۔',words:'اے میرے رب، مجھے اپنی طرف سے پاکیزہ اولاد عطا فرما۔ (مفہوم)',refs:'3:37-41,19:2-11,21:89-90'},
+{n:'Yahya',u:'یحییٰ علیہ السلام',road:'بچپن ہی میں حکمت، پاکیزگی اور والدین کے ساتھ حسنِ سلوک۔',qisas:'زکریاؑ کو بیٹے کی بشارت اور یحییٰؑ کی صفات بیان ہوئی ہیں۔',signs:'بچپن ہی میں حکمت عطا کی گئی۔',words:'سلامتی ہو مجھ پر جس دن میں پیدا ہوا، جس دن وفات پاؤں، اور جس دن زندہ اٹھایا جاؤں۔ (مفہوم)',refs:'19:7-15,3:39'},
+{n:'Isa',u:'عیسیٰ علیہ السلام',road:'مریمؑ کو بشارت، معجزانہ پیدائش، انجیل، نشانیاں، اور اللہ کی طرف اٹھایا جانا۔',qisas:'مریمؑ کی عبادت، عیسیٰؑ کی پیدائش اور بنی اسرائیل کی طرف ان کی دعوت قرآن میں بیان ہوئی ہے۔',signs:'مٹی سے پرندے کی شکل، پیدائشی نابینا اور برص کے مریض کا علاج، اور مردوں کو زندہ کرنا—سب اللہ کے اذن سے۔',words:'میں اللہ کا بندہ ہوں؛ اس نے مجھے کتاب دی اور نبی بنایا۔ (مفہوم)',refs:'3:45-55,4:157-158,5:110-117,19:16-36',details:[['مریمؑ کو بشارت','فرشتوں نے مریمؑ کو مسیح عیسیٰ ابن مریم کی بشارت دی۔ قرآن ان کی پیدائش کو اللہ کی قدرت کی نشانی بیان کرتا ہے۔','3:45-47,19:16-22'],['گہوارے میں کلام','مریمؑ قوم کے پاس بچے کو لے آئیں۔ عیسیٰؑ نے گہوارے میں کہا کہ وہ اللہ کے بندے اور نبی ہیں، اور نماز و زکوٰۃ کی وصیت بیان کی۔','19:27-33'],['دعوت اور نشانیاں','عیسیٰؑ نے بنی اسرائیل کو اللہ کی بندگی کی دعوت دی۔ مٹی سے پرندے کی شکل، شفا، مردوں کو زندہ کرنا اور غیب کی بعض خبر—قرآن کے مطابق اللہ کے اذن سے تھیں۔','3:49-51,5:110'],['حواریین اور مدد','جب انکار سامنے آیا تو عیسیٰؑ نے اللہ کے دین کے مددگار پوچھے؛ حواریوں نے ایمان اور اطاعت کا جواب دیا۔','3:52-55,61:14'],['اللہ کی حفاظت','قرآن کہتا ہے کہ عیسیٰؑ کو قتل نہیں کیا گیا اور نہ سولی دی گئی؛ اللہ نے انہیں اپنی طرف اٹھا لیا۔','4:157-158']]},
+{n:'Muhammad ﷺ',u:'محمد رسول اللہ ﷺ',road:'آخری رسول؛ قرآن کی وحی، دعوت، ہجرت اور امت کی تعلیم۔',qisas:'قرآن ان کی مکمل سوانح نہیں بلکہ منتخب واقعات اور ہدایات بیان کرتا ہے۔',signs:'قرآن کی ہدایت اور اسراء (مسجدِ حرام سے مسجدِ اقصیٰ تک رات کا سفر) واضح قرآنی واقعات ہیں۔',words:'کہہ دیجیے: میں اپنے رب کی نافرمانی کروں تو بڑے دن کے عذاب سے ڈرتا ہوں۔ (مفہوم)',refs:'93:6-8,96:1-5,17:1,9:40,3:123-127,48:1-4',details:[['ابتدائی زندگی','سورۂ ضحیٰ میں اللہ نے یاد دلایا کہ اس نے آپ ﷺ کو یتیم پایا تو پناہ دی، راہ دکھائی اور محتاجی کے بعد غنی کیا۔','93:6-8'],['وحی اور قرآن','پہلی وحی کے آغاز میں پڑھنے، پیدا کرنے والے رب کے نام، اور قلم کے ذریعے علم دینے کا ذکر ہے۔ قرآن آپ ﷺ کی رسالت کی بنیادی نشانی اور ہدایت ہے۔','96:1-5,17:88'],['اسراء','قرآن بیان کرتا ہے کہ اللہ نے اپنے بندے کو رات میں مسجدِ حرام سے مسجدِ اقصیٰ تک لے گیا تاکہ اپنی نشانیاں دکھائے۔ اس آیت سے آگے کے واقعات یہاں شامل نہیں کیے گئے۔','17:1'],['غار اور ہجرت کا مرحلہ','سورۂ توبہ 9:40 میں غار کے واقعے اور ساتھی سے تسلی کے کلمات کا ذکر ہے؛ قرآن کی آیت میں ساتھی کا نام نہیں دیا گیا۔','9:40'],['بدر اور آزمائشیں','قرآن بدر میں کم تعداد کے باوجود نصرت، اور بعد کے معرکوں میں اطاعت و ثابت قدمی کے اسباق بیان کرتا ہے۔','3:123-127,3:152-155'],['رحمت اور اخلاق','قرآن آپ ﷺ کے نرم رویے، مشورے، درگزر اور اللہ پر بھروسا کرنے کی ہدایت دیتا ہے۔','3:159,21:107,68:4']]}
+];
+const QURAN_STOPS=[
+{p:'Adam',e:'🌿',t:'آدمؑ کی توبہ',d:'آدمؑ اور ان کی زوجہ کو توبہ کے کلمات سکھائے گئے اور اللہ نے ان کی توبہ قبول فرمائی۔',r:'2:30-39,7:23-27'},
+{p:'Nuh',e:'🚢',t:'کشتی اور طوفان',d:'نوحؑ نے اللہ کے حکم سے کشتی بنائی؛ ایمان والوں کو نجات ملی اور منکرین طوفان میں ڈوب گئے۔',r:'11:36-49,54:9-15'},
+{p:'Hud',e:'🌪️',t:'قومِ عاد',d:'ہودؑ نے عاد کو توحید کی دعوت دی۔ تکذیب کے بعد سخت آندھی کا عذاب آیا اور ہودؑ و اہلِ ایمان بچائے گئے۔',r:'7:65-72,11:50-60,41:15-16'},
+{p:'Salih',e:'🐪',t:'ثمود کی اونٹنی',d:'صالحؑ نے قوم کو اللہ کی اونٹنی اور اس کے پانی کے حق کا خیال رکھنے کی تنبیہ کی؛ قوم نے نافرمانی کی۔',r:'7:73-79,11:61-68'},
+{p:'Ibrahim',e:'🗿',t:'بتوں سے سوال',d:'ابراہیمؑ نے اپنی قوم کو بتوں کی بے بسی پر غور کرنے کی دعوت دی۔',r:'21:51-67'},
+{p:'Ibrahim',e:'✨',t:'آگ میں آزمائش',d:'قوم نے ابراہیمؑ کو آگ میں ڈالنے کا ارادہ کیا؛ اللہ نے آگ کو ان کے لیے ٹھنڈا اور سلامتی بنا دیا۔',r:'21:68-70'},
+{p:'Ibrahim',e:'🌟',t:'قربانی کی آزمائش',d:'ابراہیمؑ نے خواب کے حکم پر عمل کی تیاری ظاہر کی؛ اللہ نے اسے بڑی قربانی سے بدل دیا۔ ان آیات میں جانور کی نوع متعین نہیں کی گئی۔',r:'37:100-111'},
+{p:'Ismail',e:'🕋',t:'بیت اللہ کی بنیادیں',d:'ابراہیمؑ اور اسماعیلؑ نے بیت اللہ کی بنیادیں اٹھائیں اور قبولیت کی دعا کی۔',r:'2:125-129'},
+{p:'Lut',e:'🏘️',t:'قومِ لوط اور نجات',d:'لوطؑ نے اپنی قوم کو برے عمل سے روکا۔ اللہ نے لوطؑ اور اہلِ ایمان کو بچایا اور قوم پر عذاب آیا۔',r:'7:80-84,11:77-83,26:160-175'},
+{p:'Yusuf',e:'🌙',t:'یوسفؑ کا خواب',d:'یوسفؑ نے اپنا خواب والد یعقوبؑ کو بتایا؛ انہوں نے بھائیوں سے خواب بیان نہ کرنے کی نصیحت کی۔',r:'12:4-6'},
+{p:'Yusuf',e:'🪣',t:'کنواں اور قافلہ',d:'بھائیوں نے یوسفؑ کو کنویں میں ڈالا؛ ایک قافلے نے انہیں نکالا اور مصر لے گیا۔',r:'12:15-21'},
+{p:'Yusuf',e:'🔑',t:'قید اور خوابوں کی تعبیر',d:'یوسفؑ نے قید میں توحید کی دعوت دی اور اللہ کے عطا کردہ علم سے خوابوں کی تعبیر بتائی۔',r:'12:36-49'},
+{p:'Yusuf',e:'🌾',t:'خاندان کا ملاپ',d:'یوسفؑ نے اپنے والدین اور بھائیوں کو مصر میں عزت سے جگہ دی؛ خواب کی تعبیر پوری ہوئی۔',r:'12:90-101'},
+{p:'Musa',e:'🧺',t:'دریا میں صندوق',d:'اللہ نے موسیٰؑ کی والدہ کو بچے کی حفاظت کی تدبیر بتائی؛ اللہ نے موسیٰؑ کو ماں کے پاس لوٹا دیا۔',r:'28:7-13'},
+{p:'Musa',e:'🔥',t:'وادیِ طویٰ میں ندا',d:'موسیٰؑ کو وادیِ مقدس طویٰ میں پکارا گیا اور فرعون کے پاس جانے کا حکم ملا۔',r:'20:9-36,28:29-35'},
+{p:'Musa',e:'🪄',t:'فرعون کے سامنے نشانیاں',d:'عصا اور روشن ہاتھ کی نشانیاں دکھائی گئیں؛ مقابلے کے بعد جادوگر ایمان لے آئے۔',r:'7:103-126,20:56-73'},
+{p:'Musa',e:'🌊',t:'سمندر کا راستہ',d:'اللہ کے حکم سے سمندر میں راستہ بنا؛ موسیٰؑ اور بنی اسرائیل کو نجات ملی۔',r:'26:52-68'},
+{p:'Harun',e:'🐄',t:'بچھڑے کی آزمائش',d:'موسیٰؑ کی غیر موجودگی میں قوم نے بچھڑے کو معبود بنایا؛ ہارونؑ نے انہیں روکا اور سمجھایا۔',r:'7:142-151,20:83-98'},
+{p:'Shuayb',e:'⚖️',t:'مدین اور ناپ تول',d:'شعیبؑ نے مدین کو پورا ناپنے، انصاف کرنے اور زمین میں فساد نہ پھیلانے کی دعوت دی۔',r:'7:85-93,11:84-95'},
+{p:'Dawud',e:'🛡️',t:'طالوت، جالوت اور داؤدؑ',d:'اللہ کے حکم سے داؤدؑ نے جالوت کو شکست دی؛ اللہ نے انہیں بادشاہی اور حکمت عطا کی۔',r:'2:246-251'},
+{p:'Sulayman',e:'🐜',t:'چیونٹی کی وادی',d:'سلیمانؑ نے چیونٹی کی تنبیہ سنی اور اللہ کی نعمت پر شکر ادا کیا۔',r:'27:18-19'},
+{p:'Sulayman',e:'🕊️',t:'ہدہد اور ملکہ سبا',d:'ہدہد سبا کی خبر لایا؛ ملکہ نے خط پڑھا، پھر سلیمانؑ کے پاس آئی اور اپنے رب کے آگے سر جھکایا۔',r:'27:20-44'},
+{p:'Ayyub',e:'🤲',t:'ایوبؑ کی دعا',d:'ایوبؑ نے تکلیف میں اپنے رب کو پکارا؛ اللہ نے ان کی دعا قبول فرمائی۔',r:'21:83-84,38:41-44'},
+{p:'Yunus',e:'🐋',t:'یونسؑ اور مچھلی',d:'یونسؑ نے اندھیروں میں دعا کی؛ اللہ نے انہیں غم سے نجات دی۔',r:'21:87-88,37:139-148'},
+{p:'Zakariya',e:'🌱',t:'یحییٰؑ کی بشارت',d:'زکریاؑ نے نیک اولاد کی دعا کی؛ فرشتوں نے انہیں یحییٰؑ کی بشارت دی۔',r:'3:38-41,19:2-11'},
+{p:'Isa',e:'👶',t:'گہوارے میں کلام',d:'عیسیٰؑ نے گہوارے میں کہا کہ وہ اللہ کے بندے ہیں اور انہیں کتاب و نبوت عطا ہوئی۔',r:'19:27-33'},
+{p:'Isa',e:'✨',t:'اللہ کے اذن سے نشانیاں',d:'قرآن عیسیٰؑ کی نشانیاں بیان کرتا ہے اور واضح کرتا ہے کہ یہ سب اللہ کے اذن سے تھیں۔',r:'3:49-51,5:110'},
+{p:'Muhammad ﷺ',e:'📖',t:'وحی کا آغاز',d:'ابتدائی وحی میں پڑھنے اور قلم کے ذریعے علم عطا کرنے والے رب کا ذکر ہے۔',r:'96:1-5'},
+{p:'Muhammad ﷺ',e:'🌌',t:'اسراء',d:'قرآن رات کے سفر کو مسجدِ حرام سے مسجدِ اقصیٰ تک بیان کرتا ہے۔',r:'17:1'},
+{p:'Muhammad ﷺ',e:'🕯️',t:'غار اور ہجرت کا مرحلہ',d:'قرآن غار کے واقعے میں اللہ کی مدد اور رسول ﷺ کی تسلی کے کلمات بیان کرتا ہے۔',r:'9:40'},
+{p:'Muhammad ﷺ',e:'🏁',t:'بدر میں نصرت',d:'بدر میں کم تعداد کے باوجود اللہ کی مدد اور ثابت قدمی کا ذکر ہے۔',r:'3:123-127'}
+];
+const PROP_KIND={road:'road',qisas:'qisas',signs:'signs',words:'words'};
+const V={moo:[[190,.8,'sawtooth',.32,.7,600]],oink:[[320,.14,'sawtooth',.3,.7,900],[300,.14,'sawtooth',.3,.7,900]],baa:[[420,.6,'sawtooth',.25,.85,1300]],woof:[[480,.1,'square',.3,.5,1500],[460,.1,'square',.3,.5,1500]],meow:[[650,.6,'sine',.3,1.6]],roar:[[110,1,'sawtooth',.42,.6,700]],trump:[[300,.9,'sawtooth',.35,2,1300]],quack:[[620,.12,'square',.22,.7,2000],[580,.12,'square',.22,.7,2000]],crow:[[520,.12,'square',.2,1.5,2500],[800,.5,'square',.2,1.1,2500]],neigh:[[480,.7,'sawtooth',.3,1.8,1800]],whale:[[220,1.3,'sine',.5,.4]],click:[[2000,.06,'sine',.4,.5],[2400,.06,'sine',.4,.5],[1800,.06,'sine',.4,.5]],chirp:[[1500,.14,'sine',.35,1.6],[1700,.14,'sine',.35,1.5]],hoot:[[380,.35,'sine',.45,.8],[340,.5,'sine',.45,.8]],ribbit:[[140,.1,'square',.3,1.8,700],[190,.12,'square',.3,1.6,700]],ooh:[[360,.35,'triangle',.4,1.7],[520,.3,'triangle',.4,.8]],howl:[[280,1.2,'sine',.4,1.9]],buzz:[[220,.5,'sawtooth',.18,1,900]],bub:[[500,.2,'sine',.4,1.8],[700,.2,'sine',.4,1.8]],hiss:[[3500,.5,'sawtooth',.1,.8,5000]]};
+const VM={moo:'🐄🐮🐂🐃',oink:'🐖🐗',baa:'🐑🐐🐏🦙🐪🐫',woof:'🐕🐩',meow:'🐈',roar:'🦁🐯🐆🐅',trump:'🐘🦏🦛',quack:'🦆🦢🦃',crow:'🐓🐔',neigh:'🐴🐎🦌',whale:'🐳🐋',click:'🐬🦈',hoot:'🦉',ribbit:'🐸',ooh:'🐒🦍🐻🦊',howl:'🐺',buzz:'🐝🦗🐞',hiss:'🐍🦎',bub:'🐠🐟🐡🐙🦀🦑🦐🐚🦞🐢🐊🐌🐧'};
+const GRP=e=>{for(const k in VM)if(VM[k].includes(e))return k;return 'chirp'};
+function speak(e){(V[GRP(e)]||V.chirp).forEach((p,i)=>setTimeout(()=>tone(p[0],p[1],p[2],p[3],p[4],p[5]),i*170))}
+const MASTER=['🐠','🐟','🐡','🐙','🦀','🐬','🐢','🦑','🦐','🐳','🐚','🦞','🐋','🐊','🐸','🐧','🦢','🐌','🦆','🦈','🐦','🦜','🦩','🐥','🐔','🦃','🦚','🐤','🐓','🦅','🦇','🐝','🦋','🐞','🦗','🐣','🐛','🐜','🦟','🦉','🐯','🦒','🦓','🐒','🦍','🐆','🦏','🦛','🐍','🐘','🐼','🐨','🦘','🦌','🐗','🐅','🦎','🐵','🦡','🦁','🐄','🐖','🐑','🐐','🐇','🐕','🐈','🐁','🐎','🐂','🐏','🐩','🐀','🐹','🐰','🐮','🐷','🐶','🐱','🐴','🦊','🐺','🐪','🐫','🦂','🦔','🦨','🦙','🐭','🐻','🐃','🦕','🦖','🦄','🐲','🙈','🙉','🙊','🐿️','🐉'];const NM={'🐠':'Tropical Fish','🐟':'Fish','🐡':'Pufferfish','🐙':'Octopus','🦀':'Crab','🐬':'Dolphin','🐢':'Turtle','🦑':'Squid','🦐':'Shrimp','🐚':'Seashell','🦞':'Lobster','🐋':'Whale','🐊':'Crocodile','🐸':'Frog','🐧':'Penguin','🦢':'Swan','🐌':'Snail','🦆':'Duck','🐳':'Blue Whale','🦈':'Shark','🐦':'Bird','🦜':'Parrot','🦩':'Flamingo','🐥':'Chick','🐔':'Chicken','🦃':'Turkey','🦚':'Peacock','🐤':'Duckling','🐓':'Rooster','🦇':'Bat','🐝':'Bee','🦋':'Butterfly','🐞':'Ladybug','🦗':'Cricket','🐣':'Hatchling','🐛':'Caterpillar','🐜':'Ant','🦟':'Mosquito','🦅':'Eagle','🦉':'Owl','🐯':'Tiger','🦒':'Giraffe','🦓':'Zebra','🐒':'Monkey','🦍':'Gorilla','🐆':'Leopard','🦏':'Rhino','🦛':'Hippo','🐍':'Snake','🐼':'Panda','🐨':'Koala','🦘':'Kangaroo','🦌':'Deer','🐗':'Boar','🐅':'Bengal Tiger','🦎':'Lizard','🐵':'Capuchin','🦡':'Badger','🐘':'Elephant','🦁':'Lion','🐄':'Cow','🐖':'Pig','🐑':'Sheep','🐐':'Goat','🐇':'Rabbit','🐕':'Dog','🐈':'Cat','🐁':'Mouse','🐎':'Racehorse','🐏':'Ram','🐩':'Poodle','🐀':'Rat','🐹':'Hamster','🐰':'Bunny','🐮':'Calf','🐷':'Piglet','🐶':'Puppy','🐱':'Kitten','🐂':'Bull','🐴':'Stallion','🦊':'Fox','🐺':'Wolf','🐪':'Camel','🐫':'Desert Camel','🦂':'Scorpion','🦔':'Hedgehog','🦨':'Skunk','🦙':'Llama','🐭':'Little Mouse','🐃':'Buffalo','🦕':'Long-neck Dino','🦖':'T-Rex','🦄':'Unicorn','🐲':'Baby Dragon','🙈':'Shy Monkey','🙉':'Listening Monkey','🙊':'Quiet Monkey','🐿️':'Squirrel','🐻':'Bear','🐉':'Great Dragon'};WORLDS.forEach((w,j)=>w.a=MASTER.slice(j*20,j*20+20));[['#0a4f8a','#1fc8e6'],['#3a7bd5','#ffd6a5'],['#0e6b2e','#9be15d'],['#ff8a3d','#ffe29a'],['#26337a','#b5ecff']].forEach((c,j)=>WORLDS[j].c=c);[['#35e0ff','#0a5a9c'],['#ff7ac8','#7a1f8f'],['#7be04a','#0e5a2a'],['#ffb347','#a8501a'],['#8fb8ff','#26337a']].forEach((c,j)=>WORLDS[j].tc=c);
+LEVELS.forEach((v,i)=>{v.e=MASTER[i];v.an=NM[v.e];v.boss=i%10==9;const k=GRP(v.e),slow='moo trump whale roar howl baa'.includes(k),fast='chirp buzz click quack crow hiss bub'.includes(k);
+ v.bpm=Math.round((76+i*.95)*(slow?.88:fast?1.12:1)*(v.boss?1.1:1));v.pat=v.boss?[.5,.5,1,.5,.5,.5,1]:slow?[1,1,1,1]:fast?[.5,.5,1,.5,.5,1]:[1,1,.5,.5,1];
+ v.len=Math.round((22+i*.42)*(v.boss?1.4:1));v.star=[v.len*20,v.len*50,v.len*95];v.sp=.9+((i*37)%21)/100+(v.boss?.08:0);v.ramp=.08+i*.0016+(v.boss?.1:0);
+ v.hold=i<2?0:Math.min(.4,.06+i*.004)+(v.boss?.1:0);v.maxL=2+Math.floor(i/35);v.price=i==0?0:10+2*i+Math.floor(i/4)});
+let cw=0;function stp(n){return [1,2,3,4,5].map(k=>'<i class="sm s'+k+(k<=n?' on':'')+'">★</i>').join('')}
+const HIJAZ=[0,1,4,5,7,8,10,12,13,16];
+let W,H,dpr;function rs(){dpr=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',rs);rs();
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function theme(){document.documentElement.dataset.theme=S.thm=='emerald'?'':S.thm}
+/* audio */
+let AC;function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC}
+function note0(semi){ac();
+ const f=293.66*Math.pow(2,semi/12),t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),v=AC.createGain();
+ o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.5*S.vol,t+.01);v.gain.exponentialRampToValueAtTime(.001,t+1.2);
+ o.connect(v);o2.connect(v);v.connect(AC.destination);o.start(t);o2.start(t);o.stop(t+1.3);o2.stop(t+1.3)}
+function tone(f,d,type,vol,glide,lp){try{tone0(f,d,type,vol,glide,lp)}catch(e){}}
+function tone0(f,d,type,vol,glide,lp){const c=ac(),t=c.currentTime,o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*glide),t+d);
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol*S.vol,t+.015);v.gain.exponentialRampToValueAtTime(.001,t+d);let n=o;if(lp){const b=c.createBiquadFilter();b.type='lowpass';b.frequency.value=lp;o.connect(b);n=b}n.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+let PS=null;
+async function loadPiano(){try{const r=await fetch('piano.mp3');if(!r.ok)return;PS=await ac().decodeAudioData(await r.arrayBuffer())}catch(e){PS=null}}
+addEventListener('pointerdown',loadPiano,{once:true});
+function piano(f,d,vol){try{const c=ac(),t=c.currentTime,o=vol*S.vol;
+ if(PS){const q=c.createBufferSource(),v=c.createGain();q.buffer=PS;q.playbackRate.value=f/261.63;v.gain.setValueAtTime(o,t);v.gain.exponentialRampToValueAtTime(.001,t+Math.max(d,.6));q.connect(v);v.connect(c.destination);q.start(t);return}
+ const m=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(f*9,9000),t);lp.frequency.exponentialRampToValueAtTime(Math.max(f*1.5,300),t+d);
+ m.gain.setValueAtTime(0,t);m.gain.linearRampToValueAtTime(o,t+.006);m.gain.exponentialRampToValueAtTime(o*.35,t+.2);m.gain.exponentialRampToValueAtTime(.001,t+d);lp.connect(m);m.connect(c.destination);
+ [[1,1],[2,.5],[3,.28],[4,.15],[5,.08],[6,.04]].forEach(([h,a],i)=>{const os=c.createOscillator(),gg=c.createGain();os.type=i?'sine':'triangle';os.frequency.value=f*h*(1+.0006*h*h);os.detune.value=i%2?4:-4;gg.gain.value=a;os.connect(gg);gg.connect(lp);os.start(t);os.stop(t+d+.05)});
+ tone(f*6,.03,'square',.03,1,4000)}catch(e){}}
+function note(semi,w){const f=293.66*Math.pow(2,semi/12);piano(f,1.5,.6)}
+function call(w){const f=[[220,1.2,'sine',.5,.4],[1400,.15,'sine',.4,1.6],[130,.8,'sawtooth',.3,.55],[330,.7,'square',.2,.6],[300,1.2,'triangle',.4,1.5]][w];tone(f[0],f[1],f[2],f[3],f[4],(w==2||w==3)?900:0);if(w==1)setTimeout(()=>tone(1500,.15,'sine',.4,1.6),180)}
+let bt=0;function hat(v,hp){try{hat0(v,hp)}catch(e){}}
+function hat0(v,hp){const c=ac(),n=c.sampleRate*.05,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),q=c.createGain();f.type='highpass';f.frequency.value=hp||7000;q.gain.value=v*S.vol;s.buffer=b;s.connect(f);f.connect(q);q.connect(c.destination);s.start()}
+const PT=[{k:'x...x..x..x.x...',s:'....x.......x...',h:'x.x.x.x.x.x.x.xx'},{k:'x.....x.x.....x.',s:'....x.......x..x',h:'xxxxxxxxxxxxxxxx'},{k:'x..x..x...x.x...',s:'....x.......x...',h:'..x...x...x...x.'},{k:'x...x...x...x...',s:'..x...x...x...x.',h:'x.x.x.x.x.x.x.x.'},{k:'x.x...x.x...x.x.',s:'....x.......x...',h:'x...x...x...x...'}];
+function snare(v){hat(v,1800);tone(190,.12,'triangle',.3,.5)}
+function bgm2(on){clearInterval(bt);try{cSrc&&cSrc.stop()}catch(e){}cSrc=null;if(!on||S.mute)return;
+ if(custom&&S.cm!==0){const c=ac(),q=c.createBufferSource(),v=c.createGain();q.buffer=custom;q.loop=true;v.gain.value=S.vol*.7;q.connect(v);v.connect(c.destination);q.start();cSrc=q;return}
+ const w=lv.w,P=PT[w],r=rng(lv.seed+99),sc=[0,4,7,8,12,13];let k=0;
+ bt=setInterval(()=>{if(!playing)return;const i=k%16,bar=(k>>4)%4;
+  if(P.k[i]=='x')tone(120,.22,'sine',.6,.35);if(P.s[i]=='x')snare(.5);if(P.h[i]=='x')hat(.3);
+  if(i%4==2||i==15)tone(73.4*Math.pow(2,sc[(bar*2+(i>>2))%6]/12),.35,'sawtooth',.07,.9,500);
+  if(i%2==0&&r()<.6)piano(293.66*Math.pow(2,(sc[(k*3+(r()*3|0))%6]+(bar%2?7:0)-12)/12),.9,.2);
+  k++},15000/lv.bpm)}
+function bgm(on){bgm2(on);return;clearInterval(bt);if(!on)return;const w=lv.w,sc=[0,2,4,7,9,12],r=rng(lv.seed+99);let k=0;bt=setInterval(()=>{if(!playing)return;const s=sc[(k++*3+Math.floor(r()*3))%6]-12;tone(293.66*Math.pow(2,s/12),1.6,w==1?'sine':'triangle',.1,1)},120000/lv.bpm)}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* screens */
+function refLinks(refs){return (refs||'').split(',').map(ref=>ref.trim()).filter(Boolean).map(ref=>'<a class="qref" target="_blank" rel="noopener" href="https://quran.com/'+ref.replace(':','/')+'">Qur’an '+ref+'</a>').join(' ')}
+let prophetKind='road';
+function buildProphetRoad(){
+ const host=$('#prophetRoad'),cols=[1,2,1,0,1,2],pts=QURAN_STOPS.map((s,k)=>({x:[50,150,250][cols[k%cols.length]],y:k*88+44}));
+ let path='';pts.forEach((p,k)=>{if(!k){path='M '+p.x+' '+p.y;return}const a=pts[k-1],m=(a.y+p.y)/2;path+=' C '+a.x+' '+m+' '+p.x+' '+m+' '+p.x+' '+p.y});
+ const h=QURAN_STOPS.length*88,seen=S.prophetStops||{};
+ host.innerHTML='<div class="quran-map-head">✧ قرآنی واقعات کا سفر ✧<br><small style="color:#d8f5ff;font-weight:500">کسی بھی روشن پڑاؤ کو چنیں · '+QURAN_STOPS.length+' منتخب واقعات</small></div><div class="quran-track"><svg class="trail" viewBox="0 0 300 '+h+'" preserveAspectRatio="none" aria-hidden="true"><path class="trail-shadow" d="'+path+'"/><path class="trail-line" d="'+path+'"/><path class="trail-dash" d="'+path+'"/></svg></div>';
+ const track=host.querySelector('.quran-track');
+ QURAN_STOPS.forEach((s,i)=>{const p=PROPHETS.findIndex(x=>x.n===s.p),b=document.createElement('button');b.type='button';b.className='quran-node'+(seen[i]?' read':i===0?' current':'');b.style.gridColumn=String(cols[i%cols.length]+1);b.style.animationDelay=(i*25)+'ms';b.setAttribute('aria-label',(i+1)+'. '+s.t+' — '+PROPHETS[p].u);b.innerHTML='<i class="qn">'+(i+1)+'</i><span class="qe" aria-hidden="true">'+s.e+'</span><small>'+s.t+'</small>';b.onclick=()=>{S.prophetStops=S.prophetStops||{};S.prophetStops[i]=1;save();openProphet(p,s)};track.appendChild(b)});
+}
+function buildProphets(){const box=$('#prophetCards'),road=prophetKind==='road';box.style.display=road?'none':'grid';$('#prophetRoad').style.display=road?'block':'none';box.innerHTML='';if(road)buildProphetRoad();else PROPHETS.forEach((p,i)=>{const d=document.createElement('article');d.className='prophet-card';d.innerHTML='<h3>✧ '+p.u+'</h3><p>'+p[prophetKind]+'</p><span class="prophet-refs">'+p.n+' · '+p.refs+'</span>';d.onclick=()=>openProphet(i);box.appendChild(d)});[...$('#prophetTabs').children].forEach(t=>t.classList.toggle('sel',t.dataset.kind==prophetKind))}
+function openProphet(i,stop){const p=PROPHETS[i];let html='<h2>✧ '+p.u+'</h2><p>'+p.road+'</p>';if(stop)html+='<h3>✧ '+stop.t+'</h3><p>'+stop.d+'</p><div>'+refLinks(stop.r)+'</div>';html+='<h3>قرآنی سفر</h3>';if(p.details){html+='<ol>'+p.details.map(x=>'<li><b>'+x[0]+' — </b>'+x[1]+'<div>'+refLinks(x[2])+'</div></li>').join('')+'</ol>'}else html+='<p>'+p.qisas+'</p><div>'+refLinks(p.refs)+'</div>';html+='<h3>اللہ کی نشانیاں</h3><p>'+p.signs+'</p><h3>قرآن میں قول / دعا کا مفہوم</h3><p>'+p.words+'</p><div>'+refLinks(p.refs)+'</div><p style="font:500 12px/1.7 Fredoka,sans-serif;color:#c7d6ff;direction:rtl">یہ خلاصہ قرآن کی آیات کے مفہوم پر ہے؛ غیر قرآنی تفصیلات یا روایتی واقعات شامل نہیں کیے گئے۔</p>';$('#prophetDetailBody').innerHTML=html;show('prophetDetail')}
+$('#prophetTabs').onclick=e=>{const t=e.target.closest('[data-kind]');if(t){prophetKind=t.dataset.kind;buildProphets()}};
+let cur='menu';const BK={modes:'menu',prophets:'modes',prophetDetail:'prophets',howto:'modes',more:'menu',rating:'more',levels:'modes',learn:'modes',ranks:'more',settings:'more',profile:'more',login:'menu',over:'levels'};let countTimers=[];function clearCountdown(){countTimers.forEach(clearTimeout);countTimers=[];$('#countdown').classList.remove('on')}
+function show(id){if(id!='play')clearCountdown();cur=id;document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id));
+ $('#hud').style.display=id=='play'?'flex':'none';$('#pg').style.display=id=='play'?'block':'none';$('#cap').style.display=id=='play'?'block':'none';$('#top').style.display=['login','quit','pausep','gift','flags'].includes(id)?'none':'flex';if(id=='levels')buildLevels();if(id=='ranks')buildBoard();if(id=='learn')learnInit();if(id=='profile')paintProfile();if(id=='prophets')buildProphets();$('#back').style.display=BK[id]?'flex':'none';{const hh=$('#hero');hh.style.display=(id=='menu'||id=='modes')?'flex':'none';hh.firstChild.textContent=LEVELS[curLv()].e}$('#pbtn').style.display=id=='play'&&playing?'flex':'none';$('#moreBtn').style.display=['play','quit','pausep','gift','flags','load'].includes(id)?'none':'block'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){playing=false;show(b.dataset.go)}});
+$('#moreBtn').onclick=()=>show('more');$('#startBtn').onclick=()=>show(S.seenIntro?'modes':'howto');$('#howStart').onclick=()=>{S.seenIntro=1;save();show('modes')};
+$('#giftAction').onclick=()=>openGift();$('#profileAction').onclick=()=>show(S.name?'profile':'login');$('#quitAction').onclick=()=>askQuit();$('#musicAction').onclick=()=>{S.mute=S.mute?0:1;save();$('#musicAction').textContent=S.mute?'🔇 Music: Off':'🔊 Music: On';if(playing)bgm(!S.mute);toast(S.mute?'Music muted':'Music on')};
+$('#musicAction').textContent=S.mute?'🔇 Music: Off':'🔊 Music: On';
+$('#privacyOptions').onclick=()=>AD.privacy();
+let currentRating=0;$('#rateStars').onclick=e=>{const s=e.target.closest('[data-rate]');if(!s)return;currentRating=+s.dataset.rate;[...$('#rateStars').children].forEach(x=>x.classList.toggle('on',+x.dataset.rate<=currentRating))};$('#rateSend').onclick=()=>{if(!currentRating){toast('Tap a star to rate');return}S.rating=currentRating;save();toast('Thank you for rating Ducktrail!');show('more')};
+function buildLevels(){const l=$('#list'),cl=LEVELS.filter((v,i)=>(S.clr||{})[i]).length;l.innerHTML='<div class="map-world-title">'+WORLDS[cw].n+' · Candy Trail</div><div class="pbar"><i style="width:'+cl+'%"></i></div><small>Cleared '+cl+' / 100</small><div class="seg" id="wt" style="margin:10px 0;flex-wrap:wrap;justify-content:center"></div><div class="map-track" id="gw"></div>';
+ const worldLevels=LEVELS.map((v,i)=>({v,i})).filter(x=>x.v.w==cw),cols=[1,2,1,0,1,2],points=worldLevels.map((x,k)=>({x:[50,150,250][cols[k%cols.length]],y:k*94+47}));let path='';points.forEach((p,k)=>{if(!k){path='M '+p.x+' '+p.y;return}const a=points[k-1],m=(a.y+p.y)/2;path+=' C '+a.x+' '+m+' '+p.x+' '+m+' '+p.x+' '+p.y});const ph=worldLevels.length*94;$('#gw').innerHTML='<svg class="trail" viewBox="0 0 300 '+ph+'" preserveAspectRatio="none" aria-hidden="true"><path class="trail-shadow" d="'+path+'"/><path class="trail-line" d="'+path+'"/><path class="trail-dash" d="'+path+'"/></svg>';
+ WORLDS.forEach((w,j)=>{const t=document.createElement('span');t.textContent=w.a[0]+' '+w.n;t.className=j==cw?'sel':'';t.onclick=()=>{cw=j;buildLevels()};$('#wt').appendChild(t)});
+ LEVELS.forEach((v,i)=>{if(v.w!=cw)return;const st=S.stars[i]||0,own=i==0||(S.own||{})[i],can=!own&&(S.clr||{})[i-1],done=!!(S.clr||{})[i],k=i%20;
+ const d=document.createElement('div');d.className='map-node'+(done?' cleared':own&&!done?' active':can?' active':' lock')+(v.boss?' boss':'');d.style.gridColumn=String(cols[k%cols.length]+1);d.style.animationDelay=(k*35)+'ms';d.setAttribute('aria-label','Level '+(i+1)+', '+v.an+(done?', completed':can?', available':' locked'));
+ d.innerHTML='<i class="n">'+(i+1)+'</i>'+(v.boss?'<em>👑</em>':'')+'<span class="e">'+v.e+'</span><small>'+v.an+'</small><div class="st">'+(own?stp(st):(can?'🐾 '+v.price:'🔒'))+'</div>';
+ d.onclick=()=>{say(v.an,'en-US');speak(v.e);if(own)start(i);else if(can)buy(i,d);else toast('Clear the level before this one first')};$('#gw').appendChild(d)})}
+let BT='world';
+function buildBoard(){const b=$('#board');b.innerHTML='<div class="seg" id="btab"><span data-v="world">🌍 World</span><span data-v="me">📱 My scores</span></div><div id="brows"></div>';
+ [...$('#btab').children].forEach(c=>c.classList.toggle('sel',c.dataset.v==BT));$('#btab').onclick=e=>{const c=e.target.closest('span');if(c){BT=c.dataset.v;buildBoard()}};
+ const rows=$('#brows'),put=l=>{rows.innerHTML=l.length?'':'<p>No scores yet.</p>';l.slice(0,20).forEach((r,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML='<b>'+(i+1)+'. '+(r.cc?flag(r.cc)+' ':'')+r.n+'</b><span>'+r.s+(r.l?' · '+r.l:'')+'</span>';rows.appendChild(d)})};
+ if(BT=='me')put([...S.board].sort((a,b)=>b.s-a.s));else if(!fbDb)rows.innerHTML='<p>Firebase could not load. Check your internet connection and try again.</p>';else{rows.innerHTML='<p>Loading…</p>';topWorld().then(put).catch(e=>{console.warn('Leaderboard read failed',e);rows.innerHTML='<p>Could not load the leaderboard.</p>'})}}
+function seg(id,key,num){const el=$(id);const mark=()=>[...el.children].forEach(c=>c.classList.toggle('sel',String(c.dataset.v)==String(S[key])));
+ el.onclick=e=>{const c=e.target.closest('span');if(!c)return;S[key]=num?+c.dataset.v:c.dataset.v;save();mark();theme()};mark()}
+seg('#spd','spd',1);seg('#thm','thm');seg('#hap','hap',1);
+$('#vol').value=S.vol;$('#vol').oninput=e=>{S.vol=+e.target.value;save();note(0)};
+$('#who').textContent=S.name?'👤 '+S.name:'👤 Sign in';$('#who').onclick=()=>show(S.name?'profile':'login');
+/* game */
+let litN=0,paused=false,pst=0,tiles=[],parts=[],playing=false,lv,li,score,combo,lives,spawned,notes,dist,tileH,speed,last,flash=[0,0,0,0],shake=0,t0=0,done=0,holds={};
+function start(i){li=i;lv=LEVELS[i];const r=rng(lv.seed+i*13);notes=[];let k=4,ln=-1,tt=0;
+ for(let n=0;n<lv.len;n++){k=Math.max(0,Math.min(9,k+Math.floor(r()*5)-2));notes.push(k)}
+ tileH=H/4.4;lv.base=tileH*lv.bpm/60*S.spd*lv.sp;speed=lv.base;lv.t=[];lv.L=[];lv.lanes=[];
+ for(let n=0;n<lv.len;n++){tt+=lv.pat[n%lv.pat.length];lv.t.push(tt);let L=1;if(n>2&&n<lv.len-1&&r()<lv.hold){L=2+Math.floor(r()*(lv.maxL-1+(lv.boss?1:0)));tt+=L-1}
+  lv.L.push(L);let l;do{l=Math.floor(r()*4)}while(l==ln);ln=l;lv.lanes.push(l)}
+ score=0;combo=0;lives=3;spawned=0;dist=0;done=0;tiles=[];parts=[];holds={};t0=0;litN=0;document.querySelectorAll('#pg .ps').forEach(e=>e.classList.remove('lit'));
+ playing=false;show('play');hud();$('#cap').textContent=lv.e+' '+lv.an+' · '+lv.n;let n=3;const tick=()=>{if(cur!='play')return;const c=$('#countdown');c.textContent=n>0?n:'GO!';c.classList.remove('on');void c.offsetWidth;c.classList.add('on');if(n<=0){countTimers.push(setTimeout(()=>{if(cur!='play')return;c.classList.remove('on');playing=true;$('#pbtn').style.display='flex';t0=performance.now();last=t0;bgm(!S.mute);speak(lv.e);requestAnimationFrame(loop)},450))}else{n--;countTimers.push(setTimeout(tick,800))}};tick()}
+function hud(){$('#sc').textContent=score;$('#lv').textContent='♥'.repeat(Math.max(lives,0))+'♡'.repeat(3-Math.max(lives,0))}
+function burst(x,y,n,c){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*220;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,l:1,c,r:3+Math.random()*5,star:Math.random()<.5})}}
+function vib(ms){if(S.hap&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+function miss(x,y){combo=0;lives--;shake=.25;vib(80);burst(x,y,14,'#c0392b');hud();if(lives<=0)end(false)}
+function tap(px,py,id){if(!playing)return;const l=Math.max(0,Math.min(3,Math.floor(px/W*4)));
+ let best=null;for(const t of tiles)if(t.l==l&&!t.d&&py>t.y-tileH*.3&&py<t.y+t.h+tileH*.15){if(!best||t.y>best.y)best=t}
+ if(!best){const c=tiles.filter(t=>t.l==l&&!t.d&&t.y+t.h>H*.5).sort((a,b)=>b.y-a.y)[0];if(c)best=c}
+ if(!best)return miss(px,py);
+ const f=HIJAZ[notes[best.i]];
+ if(best.hold){best.d=3;best.hs=performance.now();best.dur=best.h/speed;best.p=0;best.pid=id;holds[id]=best;flash[l]=1;piano(293.66*Math.pow(2,f/12),best.dur+.4,.55);vib(20);return}
+ best.d=1;best.f=1;done++;combo++;const m=1+Math.floor(combo/10);score+=(py>best.y+tileH*.4?100:60)*m;note(f);flash[l]=1;
+ burst((l+.5)*W/4,best.y+tileH/2,12,col('--gold'));vib(12);hud();const c=$('#combo');if(combo%10==0)speak(lv.e);if(combo>=5&&combo%5==0){c.textContent=combo+' combo';c.style.opacity=1;setTimeout(()=>c.style.opacity=0,500)}}
+function fin(t,r){t.d=1;t.f=1;delete holds[t.pid];done++;combo++;const m=1+Math.floor(combo/10);score+=(Math.abs(r-1)<.12?250:150)*m;flash[t.l]=1;burst((t.l+.5)*W/4,t.y+t.h/2,18,col('--gold'));vib(25);hud();if(combo%10==0)speak(lv.e)}
+function release(id){const t=holds[id];if(!t||!playing)return;const r=(performance.now()-t.hs)/1000/t.dur;if(r<.85){delete holds[id];t.d=1;t.f=1;done++;combo=0;score=Math.max(0,score+Math.round(120*r)-40);hud();vib(15);toast('Released early −40 points');burst((t.l+.5)*W/4,t.y+t.h/2,10,'#ff9ad5')}else fin(t,r)}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();tap(e.clientX,e.clientY,e.pointerId)});
+addEventListener('pointerup',e=>release(e.pointerId));addEventListener('pointercancel',e=>release(e.pointerId));
+function confetti(b){const o=document.body;for(let i=0;i<(b?48:20);i++){const e=document.createElement('span');e.className='cf';e.textContent=b?['🎉','⭐','✨',lv.e][i%4]:['⭐','✨'][i%2];e.style.cssText='left:'+Math.random()*100+'%;animation-delay:'+Math.random()*1.2+'s;font-size:'+(18+Math.random()*20)+'px';o.appendChild(e);setTimeout(()=>e.remove(),4600)}}
+function end(win){playing=false;bgm(0);holds={};const secs=Math.round((performance.now()-t0)/1000);
+ if(win){[0,4,7,12].forEach((s,i)=>setTimeout(()=>note(s+12,0),i*130));setTimeout(()=>speak(lv.e),600)}
+ const stars=win?5-(3-lives):Math.min(4,Math.floor(done/lv.len*5));
+ if(stars>(S.stars[li]||0))S.stars[li]=stars;if(win)(S.clr=S.clr||{})[li]=1;if(score>0)S.board.push({n:S.name||'Guest',cc:S.cc||'',s:score,l:lv.n});S.board=S.board.sort((a,b)=>b.s-a.s).slice(0,30);S.games++;postScore();
+ earned=win?(lv.boss?100:50):0;S.coins+=earned;save();setTimeout(upd,500);
+ $('#ot').textContent=win?(lv.boss?'Boss defeated!':'Mashallah!'):'Try again';
+ $('#os').innerHTML=[0,1,2,3,4].map(n=>'<i class="sm s'+(n+1)+(n<stars?' on':'')+'" style="animation-delay:'+(.3+n*.28)+'s">★</i>').join('');
+ const m=Math.floor(secs/60),sc=secs%60;
+ $('#osc').innerHTML='<span class="cell"><small>Time</small><b>'+m+':'+String(sc).padStart(2,'0')+'</b></span><span class="cell"><small>Speed</small><b>'+lv.bpm+' BPM ×'+(speed/lv.base).toFixed(2)+'</b></span><span class="cell"><small>Score</small><b>'+score+'</b></span><div class="bigcoin">'+lv.e+'</div><div class="an">'+lv.an+'</div><div class="stars">🐾 +'+earned+'</div>';
+ $('#again').onclick=()=>start(li);$('#next').style.display=win&&li<99?'':'none';$('#rev').style.display=win?'none':'';$('#dbl').style.display=earned>0?'':'none';$('#dbl').textContent='🎬 Double coins · watch ad';
+ if(win)confetti(lv.boss);const go=()=>show('over');if(S.games%3==0)AD.inter(go);else go()}
+/* background */
+const stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random()*.6,r:Math.random()*1.6+.4,p:Math.random()*6}));
+function skyline(off,h,c,seed){g.fillStyle=c;const r=rng(seed),u=W/6;g.beginPath();g.moveTo(-W,H);
+ for(let x=-1;x<8;x++){const bx=((x*u-off)%(u*8)+u*8)%(u*8)-u,k=Math.floor(r()*3);
+  g.rect(bx,H-h,u*.9,h);if(k==0){g.moveTo(bx+u*.45,H-h);g.arc(bx+u*.45,H-h,u*.35,Math.PI,0)}else if(k==1)g.rect(bx+u*.35,H-h*1.7,u*.2,h*.7);else{g.moveTo(bx+u*.2,H-h);g.arc(bx+u*.45,H-h,u*.25,Math.PI,0)}}
+ g.fill()}
+function star8(x,y,r,c,a){g.save();g.translate(x,y);g.rotate(a||0);g.beginPath();for(let i=0;i<16;i++){const q=i%2?r*.55:r,t=i*Math.PI/8;g.lineTo(Math.cos(t)*q,Math.sin(t)*q)}g.closePath();g.fillStyle=c;g.fill();g.restore()}
+function glint(x,y,r,c){g.save();g.translate(x,y);g.fillStyle=c||'#fff';g.beginPath();g.moveTo(0,-r);g.quadraticCurveTo(0,0,r,0);g.quadraticCurveTo(0,0,0,r);g.quadraticCurveTo(0,0,-r,0);g.quadraticCurveTo(0,0,0,-r);g.fill();g.restore()}
+function crystal(x,y,w,h,d,now){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
+ g.fillStyle='rgba(255,255,255,.24)';g.beginPath();g.moveTo(x,y);g.lineTo(x+w*.55,y);g.lineTo(x,y+h*.6);g.fill();
+ g.fillStyle='rgba(255,255,255,.1)';g.beginPath();g.moveTo(x+w,y+h);g.lineTo(x+w*.3,y+h);g.lineTo(x+w,y+h*.35);g.fill();
+ g.fillStyle='rgba(0,0,40,.22)';g.beginPath();g.moveTo(x+w,y);g.lineTo(x+w,y+h*.3);g.lineTo(x+w*.6,y);g.fill();
+ const p=((now/1400+y/400)%1.6)-.3,gr=g.createLinearGradient(x+w*(p-.25),y,x+w*(p+.05),y+h);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');
+ g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(x,y,w,h);g.restore()}
+const crit=Array.from({length:7},(_,i)=>({y:.12+i*.11+Math.random()*.05,s:.03+Math.random()*.05,x:Math.random(),i,z:20+Math.random()*22}));
+const amb=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),r:2+Math.random()*5,s:.03+Math.random()*.08}));
+function hills(t,c,h,p){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=12)g.lineTo(x,H-H*h-Math.sin(x/90+t*.3+p)*H*.018-Math.sin(x/40+p)*H*.008);g.lineTo(W,H);g.fill()}
+function scene(now,w){const t=now/1000;g.textAlign='center';g.textBaseline='middle';
+ for(const a of amb){a.y+=(w.k=='bubble'?-1:1)*a.s*.016;if(a.y<-.05)a.y=1.05;if(a.y>1.05)a.y=-.05;g.globalAlpha=.35;g.fillStyle='#fff';g.beginPath();g.arc(a.x*W+Math.sin(t+a.r)*8,a.y*H,a.r,0,6.28);g.fill()}
+ g.save();g.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const a=-.5+i*.25+Math.sin(t*.3+i)*.12,x0=W*(.1+i*.2),x1=x0+Math.tan(a)*H;const gr=g.createLinearGradient(x0,0,x1,H);gr.addColorStop(0,'rgba(255,255,230,.26)');gr.addColorStop(1,'rgba(255,255,230,0)');g.fillStyle=gr;g.beginPath();g.moveTo(x0-16,0);g.lineTo(x0+16,0);g.lineTo(x1+100,H);g.lineTo(x1-100,H);g.fill()}g.restore();
+ for(const c of crit){const dir=c.i%2?1:-1,x=((c.x+t*c.s*dir)%1.3+1.3)%1.3-.15;g.save();g.translate(x*W,c.y*H+Math.sin(t*2+c.i)*(w.k=='air'?14:7));if(dir==1)g.scale(-1,1);g.font=c.z+'px serif';g.globalAlpha=.6;g.fillText(w.a[(c.i*3)%20],0,0);g.restore()}
+ g.globalAlpha=1;for(let i=0;i<amb.length;i+=2){const s=Math.sin(t*2+i*1.7);if(s>0)glint(amb[i].x*W,(i*37%100)/100*H*.8,s*9+1,'#fff')}hills(t,w.h,.16,0);hills(t*1.6,'#0006',.1,1.7);sfx(t)}
+function bg(now){const W0=WORLDS[lv?lv.w:0],a=g.createLinearGradient(0,0,0,H);a.addColorStop(0,W0.c[0]);a.addColorStop(1,W0.c[1]);g.fillStyle=a;g.fillRect(0,0,W,H);
+ for(const s of stars){g.globalAlpha=.4+.6*Math.abs(Math.sin(now/900+s.p));g.fillStyle='#fff';g.fillRect(s.x*W,s.y*H,s.r,s.r)}g.globalAlpha=1;
+ scene(now,W0)}
+/* loop */
+function loop(now){if(!playing)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+ speed=lv.base*(1+lv.ramp*Math.min(1,spawned/lv.len));dist+=speed*dt;
+ while(spawned<lv.len&&dist>=lv.t[spawned]*tileH){const L=lv.L[spawned];tiles.push({l:lv.lanes[spawned],y:-tileH*L,h:tileH*L,L,i:spawned,d:0,hold:L>1});spawned++}
+ for(const t of tiles){t.y+=speed*dt;
+  if(t.d==3){const el=(now-t.hs)/1000;t.p=el/t.dur;if(t.p<1&&Math.random()<.9){const cu=(t.h-4)*Math.min(t.p,1),lw=W/4;parts.push({x:(t.l+.5)*lw+(Math.random()-.5)*(lw-14),y:t.y+(t.h-4)-cu,vx:(Math.random()-.5)*200,vy:-80-Math.random()*220,l:1,c:['#fff','#ffd66b','#7fe0ff','#ff9ad5'][Math.random()*4|0],r:2+Math.random()*4,star:Math.random()<.5})}if(el>t.dur*1.35){delete holds[t.pid];t.d=1;t.f=1;done++;score=Math.max(0,score-30);hud();toast('Held too long −30 points')}}
+  else if(!t.d&&t.y>H){t.d=2;miss((t.l+.5)*W/4,H-20)}}
+ tiles=tiles.filter(t=>t.y<H+10&&!(t.d==1&&t.f<=0));for(const t of tiles)if(t.f>0)t.f-=dt*5;
+ if(spawned>=lv.len&&!tiles.some(t=>!t.d||t.d==3)&&playing)end(true);
+ {const pc=Math.min(100,done/lv.len*100);$('#pgi').style.width=pc+'%';if(Math.random()<.6)parts.push({x:16+(W-32)*pc/100,y:56,vx:(Math.random()-.5)*120,vy:20+Math.random()*80,l:.8,c:'#fff3b8',r:2+Math.random()*3,star:Math.random()<.5});const n=Math.floor(pc/20+1e-6);if(n!=litN){if(n>litN){tone(900+n*150,.2,'sine',.3,1.4);burst(16+(W-32)*n*.2,56,14,['#cd7f32','#d0d6dc','#ffd400','#e6f7ff','#7fe0ff'][n-1])}litN=n;document.querySelectorAll('#pg .ps').forEach((e,i)=>e.classList.toggle('lit',i<n))}}
+ for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.l-=dt*1.6}parts=parts.filter(p=>p.l>0);for(let i=0;i<4;i++)flash[i]=Math.max(0,flash[i]-dt*4);shake=Math.max(0,shake-dt);if(playing){draw(now);requestAnimationFrame(loop)}}
+function draw(now){g.save();if(shake>0)g.translate((Math.random()-.5)*10*shake*4,(Math.random()-.5)*10*shake*4);bg(now);
+ const gold=col('--gold'),em=col('--em'),lw=W/4;
+ if(lv.boss){g.globalAlpha=.22;g.font=W*.8+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(lv.e,W/2,H*.32+Math.sin(now/500)*14);g.globalAlpha=1;g.fillStyle='rgba(170,0,0,.14)';g.fillRect(0,0,W,H)}
+ for(let i=0;i<4;i++){g.fillStyle=`rgba(255,255,255,${.04+flash[i]*.18})`;g.fillRect(i*lw,0,lw,H);g.strokeStyle='#ffffff30';g.beginPath();g.moveTo(i*lw,0);g.lineTo(i*lw,H);g.stroke()}
+ for(const t of tiles){const x=t.l*lw+3,w=lw-6,h=t.h-4,hot=t.hold&&t.d!=1,cut=t.d==3?h*Math.min(t.p,1):0;if(t.d==1)g.globalAlpha=Math.max(t.f,0);
+  const gr=g.createLinearGradient(x,t.y,x,t.y+h);gr.addColorStop(0,t.d==1?em:hot?'#9b59d0':WORLDS[lv.w].tc[0]);gr.addColorStop(1,t.d==1?em:hot?'#3b1a6b':WORLDS[lv.w].tc[1]);g.fillStyle=gr;g.fillRect(x,t.y,w,h);crystal(x,t.y,w,h,t.d,now);
+  if(t.d==3){const q=g.createLinearGradient(x,t.y+h,x,t.y+h-cut);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(1,'rgba(255,214,107,.6)');g.fillStyle=q;g.fillRect(x,t.y+h-cut,w,cut)}
+  g.strokeStyle='#fff';g.lineWidth=2;g.shadowColor=hot?'#d58bff':gold;g.shadowBlur=14;g.strokeRect(x+1,t.y+1,w-2,h-2);g.shadowBlur=0;
+  g.font=Math.min(w,tileH)*.55+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(lv.e,x+w/2,t.y+h-tileH/2-6+Math.sin(now/200+t.i)*3);g.font='bold 13px Fredoka,sans-serif';g.fillText(lv.an,x+w/2,t.y+h-12);
+  if(hot&&t.d!=3){g.font='bold 16px sans-serif';g.fillText('HOLD '+t.L,x+w/2,t.y+16)}if(cut){g.fillStyle='#fff';g.shadowColor='#ffd66b';g.shadowBlur=18;g.fillRect(x,t.y+h-cut-2,w,4);g.shadowBlur=0}g.globalAlpha=1}
+ for(const p of parts){g.globalAlpha=Math.max(p.l,0);if(p.star)glint(p.x,p.y,p.r*2.6*p.l+2,p.c);else{g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,6.28);g.fill()}}g.globalAlpha=1;g.restore()}
+function idle(now){if(!playing){bg(now);requestAnimationFrame(idle)}else requestAnimationFrame(idle)}
+const _loop=loop;theme();requestAnimationFrame(function f(n){if(!playing){g.setTransform(dpr,0,0,dpr,0,0);bg(n);trailBg(n)}requestAnimationFrame(f)});
+ document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.more-item,#moreBtn,#coins,.card:not(.lock),.seg span,.prophet-card,.prophet-tab,.quran-node,.rate-stars span')){tone(988,.2,'sine',.28,1.4);setTimeout(()=>tone(1480,.28,'sine',.14,1.2),60)}});
+let qa=null,qk=0;try{qa=new Audio('quack.mp3')}catch(e){}
+function quack(){if(qk)return;const syn=()=>{if(AC&&AC.state==='running'){qk=1;tone(620,.12,'square',.25,.7,2000);setTimeout(()=>tone(580,.14,'square',.25,.7,2000),180)}};
+ if(qa){const r=qa.play();if(r&&r.then)r.then(()=>{qk=1}).catch(syn)}else syn()}
+addEventListener('pointerdown',()=>{if(!$('#load').classList.contains('off')){ac();quack()}},{once:true});
+(function(){const L=$('#load'),X=['Loading your game…','Collecting resources…','Gathering animals…','Tuning the pianos…','Polishing crystals…','Almost ready…'];let p=0;
+ const iv=setInterval(()=>{p+=2.2+Math.random()*1.6;$('#lb2').style.width=Math.min(p,100)+'%';$('#ltxt').textContent=X[Math.min(5,Math.floor(p/17))]+' '+Math.min(100,Math.floor(p))+'%';if(p>=100)clearInterval(iv)},90);
+ const T=[setTimeout(()=>{L.classList.add('show');quack()},2900),setTimeout(()=>L.classList.add('out'),5000),setTimeout(()=>{L.classList.add('off');if(!S.name)show('login')},5700)];
+ L.onclick=()=>{T.forEach(clearTimeout);clearInterval(iv);L.classList.add('off');if(!S.name)show('login')}})();
+let earned=0;const GR=[5,8,10,12,15,20,40],today=()=>new Date().toDateString();
+let shown=S.coins;function flyCoins(n){const t=$('#coins').getBoundingClientRect(),tx=t.left+t.width/2,ty=t.top+t.height/2;for(let i=0;i<Math.min(n,10);i++){const e=document.createElement('i');e.className='fc';e.textContent='🐾';const x=W/2+(Math.random()-.5)*120,y=H*.55+(Math.random()-.5)*80;e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--dx',(tx-x)+'px');e.style.setProperty('--dy',(ty-y)+'px');e.style.animationDelay=i*70+'ms';document.body.appendChild(e);setTimeout(()=>e.remove(),1500+i*70);setTimeout(()=>tone(1200+i*80,.12,'sine',.2,1.3),600+i*70)}const q=document.createElement('b');q.className='fp';q.textContent='+'+n;q.style.left=(W/2-24)+'px';q.style.top=(H*.5)+'px';document.body.appendChild(q);setTimeout(()=>q.remove(),1200)}
+function upd(){const d=S.coins-shown;if(d>0){flyCoins(d);const c=$('#coins');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}shown=S.coins;$('#lc').textContent='Your coins: 🐾 '+S.coins;$('#coins').textContent='🐾 '+S.coins;const ga=$('#giftAction');if(ga)ga.classList.toggle('hot',S.last!==today())}
+function openGift(){const g=$('#gift'),d=(S.streak||0)%7,can=S.last!==today();g.innerHTML='<h2>Daily gift</h2><div class="days">'+GR.map((r,i)=>`<div class="day${i<d?' got':''}${i==d?' now':''}">${i==6?'🎁':'🐾'}<b>${r}</b><small>Day ${i+1}</small></div>`).join('')+'</div>';
+ const b=document.createElement('div');b.className='btn main';b.textContent=can?'Claim '+GR[d]+' coins':'Come back tomorrow';b.onclick=()=>{if(!can)return;S.coins+=GR[d];S.streak=d+1;S.last=today();save();upd();for(let i=0;i<30;i++)burst(Math.random()*W,H*.4,3,'#ffd66b');openGift()};g.appendChild(b);
+ const c=document.createElement('div');c.className='btn';c.textContent='Close';c.onclick=()=>g.classList.remove('on');g.appendChild(c);g.classList.add('on')}
+function mock(cb){const a=$('#inter');a.style.display='flex';let n=3;$('#icnt').textContent=n;const iv=setInterval(()=>{n--;$('#icnt').textContent=n;if(n<=0){clearInterval(iv);a.style.display='none';cb()}},1000)}
+/* AdMob: browser builds never fake completed rewards; APK uses configured AdMob units. */
+const AD={cfg:window.DUCKTRAIL_ADMOB_CONFIG||{},id:{i:(window.DUCKTRAIL_ADMOB_CONFIG||{}).interstitial,r:(window.DUCKTRAIL_ADMOB_CONFIG||{}).rewarded,b:(window.DUCKTRAIL_ADMOB_CONFIG||{}).banner},test:(window.DUCKTRAIL_ADMOB_CONFIG||{}).test!==false,
+ P(){return window.DUCKTRAIL_ADMOB_PLUGIN||(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AdMob)},
+ async init(){const a=this.P();if(!a)return;try{if(!this.id.b||!this.id.i||!this.id.r){console.warn('AdMob IDs are not configured');return}let c=await a.requestConsentInfo();if(c.isConsentFormAvailable&&c.status==='REQUIRED')c=await a.showConsentForm();if(!c.canRequestAds)return;await a.initialize({initializeForTesting:this.test});this.ready=true;await a.showBanner({adId:this.id.b,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:this.test})}catch(e){this.ready=false;console.warn('AdMob consent or banner unavailable',e)}},
+ async privacy(){const a=this.P();if(!a){toast('Privacy choices are available in the installed app.');return}try{await a.showPrivacyOptionsForm()}catch(e){console.warn('Privacy choices unavailable',e);toast('No additional privacy choices are available right now.')}},
+ async inter(done){const a=this.P();if(!a){toast('Ads are available in the Android app.');done();return}if(!this.ready){toast('Ads are not ready yet.');done();return}try{await a.prepareInterstitial({adId:this.id.i,isTesting:this.test});await a.showInterstitial()}catch(e){console.warn('Interstitial unavailable',e);toast('Ad could not load. Continuing the game.')}done()},
+ async reward(ok){const a=this.P();if(!a){toast('Rewarded ads need the Android app and an available ad.');return}if(!this.ready){toast('Ads are not ready yet.');return}try{await a.prepareRewardVideoAd({adId:this.id.r,isTesting:this.test});await a.showRewardVideoAd({adId:this.id.r});ok()}catch(e){console.warn('Reward ad unavailable',e);toast('Rewarded ad is unavailable right now. Try again later.')}}};
+$('#dbl').onclick=()=>{if(earned<=0)return;const e=earned;earned=0;AD.reward(()=>{S.coins+=e;save();upd();$('#dbl').textContent='✅ Doubled!'})};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function buy(i,d){const v=LEVELS[i];if(S.coins<v.price){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');toast('Need '+(v.price-S.coins)+' more coins. Tap the 🐾 on the menu for free coins');return}
+ S.coins-=v.price;(S.own=S.own||{})[i]=1;save();upd();d.classList.add('buy');tone(1200,.3,'sine',.3,1.5);toast('Unlocked '+v.n+'!');setTimeout(buildLevels,650)}
+$('#coins').onclick=()=>AD.reward(()=>{S.coins+=30;save();upd();toast('+30 coins')});
+const SEA={winter:{e:'❄',n:'Winter',tint:'rgba(180,215,255,.18)'},summer:{e:'☀',n:'Summer',tint:'rgba(255,170,40,.14)'},rainy:{e:'🌧',n:'Rainy',tint:'rgba(15,35,75,.38)'},autumn:{e:'🍂',n:'Autumn',tint:'rgba(200,110,30,.16)'}};
+function season(){if(S.sea&&S.sea!='auto')return S.sea;const m=new Date().getMonth();return m<2||m==11?'winter':m<5?'summer':m<9?'rainy':'autumn'}
+const fx=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),v:.3+Math.random()}));
+function sfx(t){const s=season();g.fillStyle=SEA[s].tint;g.fillRect(0,0,W,H);
+ if(s=='rainy'){g.strokeStyle='rgba(200,220,255,.55)';g.lineWidth=1.5;g.beginPath();for(const p of fx){const y=((p.y+t*p.v*1.6)%1)*H,x=p.x*W-y*.15;g.moveTo(x,y);g.lineTo(x-4,y+18)}g.stroke();if(Math.sin(t*.7)*Math.sin(t*1.9)>.93){g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,0,W,H)}}
+ else if(s=='winter'){g.fillStyle='#fff';for(const p of fx){const y=((p.y+t*p.v*.08)%1)*H,x=(p.x+Math.sin(t+p.y*9)*.02)*W;g.beginPath();g.arc(x,y,1.5+p.v*2,0,6.28);g.fill()}}
+ else if(s=='autumn'){g.font='20px serif';for(const p of fx.slice(0,18)){const y=((p.y+t*p.v*.07)%1)*H,x=(p.x+Math.sin(t*.8+p.y*9)*.05)*W;g.fillText('🍂',x,y)}}
+ else{const r=g.createRadialGradient(W*.85,H*.08,5,W*.85,H*.08,W*.7);r.addColorStop(0,'rgba(255,240,150,.55)');r.addColorStop(1,'rgba(255,200,80,0)');g.fillStyle=r;g.fillRect(0,0,W,H);g.font='54px serif';g.fillText('☀️',W*.85,H*.08+Math.sin(t)*3)}}
+function chip(){$('#menu .ar').textContent='100 animal levels · '+SEA[season()].e+' '+SEA[season()].n}
+seg('#sea','sea');$('#sea').addEventListener('click',()=>setTimeout(chip,0));chip();
+let custom=null,cSrc=null;
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('zoo',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej()});
+async function idbSet(k,v){const d=await idb();d.transaction('f','readwrite').objectStore('f').put(v,k)}
+async function idbGet(k){const d=await idb();return new Promise(r=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}
+async function loadCustom(){try{const b=await idbGet('bgm');if(b)custom=await ac().decodeAudioData(await b.arrayBuffer())}catch(e){custom=null}}
+$('#cmu').onclick=()=>$('#cmf').click();
+$('#cmf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await idbSet('bgm',f);S.cm=1;save();await loadCustom();$('#cmt').textContent=custom?'Using: '+f.name:'Could not read that file'}catch(x){$('#cmt').textContent='Could not read that file'}};
+$('#cmr').onclick=()=>{S.cm=0;save();$('#cmt').textContent='Using the built-in music'};
+addEventListener('pointerdown',()=>loadCustom().then(()=>{if(custom&&S.cm!==0)$('#cmt').textContent='Using your uploaded song'}),{once:true});
+const EN=[['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Duck','🦆'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Giraffe','🦒'],['H','Horse','🐴'],['I','Iguana','🦎'],['J','Jeep','🚙'],['K','Koala','🐨'],['L','Lion','🦁'],['M','Monkey','🐒'],['N','Nose','👃'],['O','Owl','🦉'],['P','Panda','🐼'],['Q','Queen','👑'],['R','Rabbit','🐰'],['S','Sun','🌞'],['T','Tiger','🐯'],['U','Umbrella','☔'],['V','Violin','🎻'],['W','Whale','🐳'],['X','Ox','🐂'],['Y','Yacht','⛵'],['Z','Zebra','🦓']];
+const UR=[['ا','آم','🥭'],['ب','بطخ','🦆'],['پ','پھول','🌸'],['ت','تتلی','🦋'],['ج','جہاز','✈️'],['چ','چاند','🌙'],['خ','خرگوش','🐰'],['د','دل','❤️'],['ر','ریچھ','🐻'],['ز','زرافہ','🦒'],['س','سیب','🍎'],['ش','شیر','🦁'],['ک','کتا','🐶'],['گ','گھوڑا','🐴'],['م','مچھلی','🐟'],['ن','ناشپاتی','🍐'],['و','وہیل','🐳'],['ہ','ہاتھی','🐘']];
+const UP=[...'ابپتٹجچحخدرزسشصعفقکگلمنوہھی'];let LM='en',LI=0,LA=null,lock=0;
+function say(t,l){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function hear(){const e=(LM=='en'?EN:UR)[LI];say(LM=='en'?e[0]+'. '+e[1]:e[1],LM=='en'?'en-US':'ur-PK')}
+function learnInit(){LI=0;lshow()}
+function lshow(){lock=0;const D=LM=='en'?EN:UR,e=D[LI],chars=[...e[1]].filter(c=>c!=' '),mi=Math.floor(Math.random()*chars.length),ms=chars[mi];let k=0,out='';for(const c of e[1]){if(c==' ')out+=c;else{out+=k==mi?'_':c;k++}}
+ LA={ms,w:e[1]};$('#lem').textContent=e[2];const lw=$('#lw');lw.dir=LM=='ur'?'rtl':'ltr';lw.textContent=out;
+ let pool=LM=='en'?[...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'].filter(c=>(c==c.toUpperCase())==(ms==ms.toUpperCase())):UP;pool=pool.filter(c=>c!=ms).sort(()=>Math.random()-.5);
+ const o=[ms,pool[0],pool[1]].sort(()=>Math.random()-.5),b=$('#lopts');b.innerHTML='';
+ o.forEach(c=>{const d=document.createElement('div');d.className='btn opt';d.textContent=c;d.onclick=()=>{if(lock)return;if(c==ms){lock=1;lw.textContent=LA.w;S.coins+=1;save();upd();confetti(false);hear();setTimeout(()=>{LI=(LI+1)%D.length;lshow()},1700)}else{tone(150,.25,'sawtooth',.3,.6);d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')}};b.appendChild(d)});
+ $('#lp').style.width=(LI+1)/D.length*100+'%';$('#lcnt').textContent=(LM=='en'?'Letter ':'حرف ')+(LI+1)+' / '+D.length}
+$('#ltab').onclick=e=>{const c=e.target.closest('span');if(!c)return;LM=c.dataset.v;[...$('#ltab').children].forEach(x=>x.classList.toggle('sel',x==c));LI=0;lshow();hear()};
+$('#lprev').onclick=()=>{const n=(LM=='en'?EN:UR).length;LI=(LI+n-1)%n;lshow();hear()};$('#lnext').onclick=()=>{LI=(LI+1)%(LM=='en'?EN:UR).length;lshow();hear()};$('#lhear').onclick=hear;
+$('#next').onclick=()=>{const n=li+1,v=LEVELS[n];if((S.own||{})[n])start(n);else if(S.coins>=v.price){S.coins-=v.price;(S.own=S.own||{})[n]=1;save();upd();start(n)}else{cw=v.w;show('levels');toast('Need '+(v.price-S.coins)+' more coins to unlock '+v.n)}};
+$('#rev').onclick=()=>AD.reward(()=>{tiles=tiles.filter(t=>t.d||t.y<H*.15);holds={};lives=1;playing=true;last=performance.now();show('play');hud();bgm(1);requestAnimationFrame(loop)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),q=document.createElement('span');q.className='rip';q.style.left=(e.clientX-r.left-10)+'px';q.style.top=(e.clientY-r.top-10)+'px';b.appendChild(q);setTimeout(()=>q.remove(),650)});
+ function askQuit(){$('#quit').classList.add('on')}
+ $('#qno').onclick=()=>$('#quit').classList.remove('on');$('#qrate').onclick=()=>{$('#quit').classList.remove('on');show('rating')};
+ $('#qyes').onclick=()=>{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.exitApp)A.exitApp();else{$('#quit').classList.remove('on');toast('To leave the game, close this browser tab.')}};
+ (function(){const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(!A)return;A.addListener('backButton',()=>{const q=$('#quit');if(q.classList.contains('on')){q.classList.remove('on');return}if(cur=='menu')askQuit();else if(cur=='play'){playing=false;bgm(0);show('levels')}else if(['levels','learn','prophets','howto'].includes(cur))show('modes');else show(BK[cur]||'menu')})})();
+function uid(){return fbUser&&fbUser.uid}
+async function postScore(){if(!fbDb||!fbUser)return;const localBest=S.board.reduce((m,r)=>Math.max(m,r.s),0);if(localBest<=0)return;try{const ref=fbDb.ref('scores/'+uid());await ref.transaction(old=>({n:(S.name||'Guest').slice(0,24),cc:S.cc||'',s:Math.max(localBest,old&&Number(old.s)||0)}))}catch(e){console.warn('Score sync failed',e)}}
+async function topWorld(){if(!fbDb)throw new Error('Firebase unavailable');const snap=await fbDb.ref('scores').orderByChild('s').limitToLast(50).once('value');const rows=[];snap.forEach(child=>rows.push(child.val()));return rows.sort((a,b)=>(b.s||0)-(a.s||0))}
+const CT=[['PK','Pakistan'],['IN','India'],['BD','Bangladesh'],['SA','Saudi Arabia'],['AE','UAE'],['TR','Turkey'],['EG','Egypt'],['ID','Indonesia'],['MY','Malaysia'],['GB','United Kingdom'],['US','United States'],['CA','Canada'],['AU','Australia'],['DE','Germany'],['FR','France'],['ES','Spain'],['IT','Italy'],['BR','Brazil'],['MX','Mexico'],['CN','China'],['JP','Japan'],['KR','Korea'],['RU','Russia'],['NG','Nigeria'],['ZA','South Africa'],['KE','Kenya'],['AF','Afghanistan'],['IR','Iran'],['IQ','Iraq'],['QA','Qatar'],['KW','Kuwait'],['OM','Oman'],['JO','Jordan'],['MA','Morocco'],['DZ','Algeria'],['NP','Nepal'],['LK','Sri Lanka'],['PH','Philippines'],['TH','Thailand'],['VN','Vietnam'],['NL','Netherlands'],['SE','Sweden']];
+function flag(cc){return [...cc].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join('')}
+function paintProfile(){$('#pname').value=S.name||'';const a=$('#avatar');if(S.av){a.style.backgroundImage='url('+S.av+')';$('#avt').textContent=''}else{a.style.backgroundImage='';$('#avt').textContent='🦆'}$('#cbtn').textContent=S.cc?flag(S.cc)+' '+(CT.find(c=>c[0]==S.cc)||[0,''])[1]:'🏳️ Choose country';seg('#age','age');seg('#gen','gen')}
+$('#pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);S.av=c.toDataURL('image/jpeg',.8);save();paintProfile()};im.src=r.result};r.readAsDataURL(f)};
+$('#cbtn').onclick=()=>{const g=$('#fgrid');g.innerHTML='';CT.forEach(([cc,n])=>{const d=document.createElement('div');d.className='fl';d.innerHTML=flag(cc)+'<small>'+n+'</small>';d.onclick=()=>{S.cc=cc;save();$('#flags').classList.remove('on');paintProfile()};g.appendChild(d)});$('#flags').classList.add('on')};
+$('#fclose').onclick=()=>$('#flags').classList.remove('on');
+$('#psave').onclick=async()=>{const n=$('#pname').value.trim();if(n.length<2){toast('Please enter a name');return}S.name=n;save();$('#who').textContent='👤 '+n;try{if(fbUser){if(!fbUser.isAnonymous)await fbUser.updateProfile({displayName:n});await fbDb.ref('users/'+fbUser.uid).update({n,cc:S.cc||''})}}catch(e){console.warn('Profile sync failed',e)}toast('Profile saved!');show('menu')};
+function afterLogin(){$('#who').textContent='👤 '+S.name;save();show('profile')}
+function authMessage(e){const m={'auth/invalid-email':'Enter a valid email address.','auth/user-not-found':'No account was found for that email.','auth/wrong-password':'That password is incorrect.','auth/invalid-credential':'Email or password is incorrect.','auth/email-already-in-use':'An account already uses this email. Try signing in.','auth/weak-password':'Choose a password with at least 6 characters.','auth/network-request-failed':'Could not reach Firebase. Check your internet connection.','auth/too-many-requests':'Too many attempts. Please wait and try again.','auth/popup-closed-by-user':'Google sign-in was closed before it finished.','auth/popup-blocked':'Allow pop-ups for this game, then try Google sign-in again.','auth/unauthorized-domain':'Add this website domain under Firebase Authentication → Settings → Authorized domains.','auth/invalid-api-key':'The Firebase web API key is invalid. Check the app Firebase configuration.','auth/app-not-authorized':'This app is not authorized for this Firebase project. Check its package name and signing SHA-1.','auth/operation-not-allowed':'Google sign-in is not enabled for this Firebase project.','auth/native-config-missing':'Android Google sign-in needs google-services.json. Add the Android app config beside index.html and rebuild the APK.','auth/account-exists-with-different-credential':'This email already uses another sign-in method. Sign in with that method first.'};return m[e.code]||('Google/Firebase sign-in failed'+(e.code?' ('+e.code+')':'')+'. Check Firebase provider, Android SHA-1, and google-services.json.')}
+async function finishAuth(user,name){fbUser=user;S.uid=user.uid;S.name=name||user.displayName||(user.email?user.email.split('@')[0]:'Guest');if(S.name.length>14)S.name=S.name.slice(0,14);save();try{if(!user.isAnonymous)await user.updateProfile({displayName:S.name});await fbDb.ref('users/'+user.uid).update({n:S.name,cc:S.cc||''})}catch(e){console.warn('User profile sync failed',e)}afterLogin()}
+async function emailAuth(create){if(!fbAuth){toast('Firebase is unavailable. Check your internet connection.');return}const email=$('#uemail').value.trim(),pass=$('#upass').value,name=$('#uname').value.trim();if(create&&name.length<2){toast('Enter a player name first');return}if(!email||!pass){toast('Enter your email and password');return}try{let user;if(create){const cred=firebase.auth.EmailAuthProvider.credential(email,pass);if(fbUser&&fbUser.isAnonymous)user=(await fbUser.linkWithCredential(cred)).user;else user=(await fbAuth.createUserWithEmailAndPassword(email,pass)).user}else user=(await fbAuth.signInWithEmailAndPassword(email,pass)).user;await finishAuth(user,create?name:(name||user.displayName||email.split('@')[0]))}catch(e){toast(authMessage(e))}}
+let nativeGooglePluginPromise;
+async function getNativeGoogleAuth(){const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform()||!window.DUCKTRAIL_NATIVE_GOOGLE_AUTH)return null;let p=window.CapacitorFirebaseAuthentication||window.capacitorFirebaseAuthentication;let plugin=p&&(p.FirebaseAuthentication||p.default||p);if(plugin&&plugin.signInWithGoogle)return plugin;if(C.Plugins&&C.Plugins.FirebaseAuthentication)return C.Plugins.FirebaseAuthentication;if(!nativeGooglePluginPromise)nativeGooglePluginPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./capacitor-firebase-authentication.js';s.onload=()=>{const g=window.CapacitorFirebaseAuthentication||window.capacitorFirebaseAuthentication;const n=g&&(g.FirebaseAuthentication||g.default||g);resolve(n&&n.signInWithGoogle?n:(C.Plugins&&C.Plugins.FirebaseAuthentication)||null)};s.onerror=()=>reject(new Error('Native Google sign-in plugin could not load'));document.head.appendChild(s)});return await nativeGooglePluginPromise}
+async function googleAuth(){if(!fbAuth){toast('Firebase is unavailable. Check your internet connection.');return}try{let user;const C=window.Capacitor,isNative=!!(C&&C.isNativePlatform&&C.isNativePlatform()),native=await getNativeGoogleAuth();if(isNative&&!native){const e=new Error('Firebase Android config missing');e.code='auth/native-config-missing';throw e}if(native){const result=await native.signInWithGoogle({skipNativeAuth:true});const token=result&&result.credential&&result.credential.idToken;if(!token)throw new Error('Google did not return an ID token');const credential=firebase.auth.GoogleAuthProvider.credential(token);try{user=fbUser&&fbUser.isAnonymous?(await fbUser.linkWithCredential(credential)).user:(await fbAuth.signInWithCredential(credential)).user}catch(e){if(e.code!=='auth/credential-already-in-use'&&e.code!=='auth/email-already-in-use')throw e;user=(await fbAuth.signInWithCredential(credential)).user}}else{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});let result;if(fbUser&&fbUser.isAnonymous){try{result=await fbUser.linkWithPopup(provider)}catch(e){if(e.code!=='auth/credential-already-in-use'&&e.code!=='auth/email-already-in-use')throw e;result=await fbAuth.signInWithPopup(provider)}}else result=await fbAuth.signInWithPopup(provider);user=result.user}await finishAuth(user,$('#uname').value.trim()||user.displayName||(user.email||'').split('@')[0])}catch(e){console.warn('Google sign-in failed',e);toast(authMessage(e))}}
+$('#ugoogle').onclick=googleAuth;
+$('#usignin').onclick=()=>emailAuth(false);$('#uregister').onclick=()=>emailAuth(true);
+$('#ucont').onclick=async()=>{const n=$('#uname').value.trim();if(n.length<2){toast('Enter at least 2 letters');return}if(!fbAuth){S.name=n;afterLogin();return}try{const user=fbUser||fbAuth.currentUser||await fbBoot||(await fbAuth.signInAnonymously()).user;await finishAuth(user,n)}catch(e){toast(authMessage(e))}};
+function curLv(){for(let i=0;i<100;i++)if(!(S.clr||{})[i])return i;return 99}
+function goBack(){const b=BK[cur];if(b)show(b)}
+function pause(){if(!playing)return;playing=false;paused=true;bgm(0);pst=performance.now();for(const t of tiles)if(t.d==3){t.d=0;t.p=0}holds={};$('#pausep').classList.add('on')}
+$('#pres').onclick=()=>{$('#pausep').classList.remove('on');paused=false;t0+=performance.now()-pst;playing=true;last=performance.now();bgm(1);requestAnimationFrame(loop)};
+$('#prst').onclick=()=>{$('#pausep').classList.remove('on');paused=false;start(li)};
+$('#pq').onclick=()=>{$('#pausep').classList.remove('on');paused=false;show('levels')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const PRE=['linear-gradient(100deg,#ff512f,#f09819,#fff,#f09819,#dd2476)','linear-gradient(100deg,#00c6ff,#0072ff,#fff,#00c6ff)','linear-gradient(100deg,#ff6ec4,#7873f5,#fff,#4ade80,#ffd166)','linear-gradient(100deg,#11998e,#38ef7d,#fff,#b2ff59)','linear-gradient(100deg,#fc00ff,#00dbde,#fff,#fc00ff)'];
+function applySplash(){document.documentElement.style.setProperty('--lg',PRE[S.pre||0]);$('#stitle').textContent=S.st||'Ducktrail';$('#ht').textContent=S.st||'Ducktrail';$('#sbot').textContent=S.sb||''}
+$('#sptitle').value=S.st;$('#spbot').value=S.sb;
+$('#sptitle').oninput=e=>{S.st=e.target.value.trim()||'Ducktrail';save();applySplash()};$('#spbot').oninput=e=>{S.sb=e.target.value;save();applySplash()};
+seg('#sppre','pre',1);$('#sppre').addEventListener('click',()=>setTimeout(applySplash,0));applySplash();
+if(!S.clr){S.clr={};for(const k in S.stars)if(S.stars[k]>0)S.clr[k]=1;save()}
+const PAL=[['#ff5f6d','#ffc371','#fff1a8'],['#00c6ff','#7a5cff','#ff6ec4','#ffd166'],['#11998e','#38ef7d','#fffb8a'],['#f12711','#f5af19','#fff','#ff6ec4','#7873f5'],['#4facfe','#00f2fe','#43e97b','#f9f586']];
+const TR=Array.from({length:16},(_,i)=>({l:i%4,y:Math.random(),h:.13+Math.random()*.2,v:.04+Math.random()*.05,p:i%5,e:MASTER[(i*13+5)%100]}));
+function trailBg(n){if(playing)return;const t=n/1000,lw=W/4,bgG=g.createLinearGradient(0,0,0,H);bgG.addColorStop(0,'#4a22a8');bgG.addColorStop(.55,'#c13cb9');bgG.addColorStop(1,'#ff8a5c');g.save();g.fillStyle=bgG;g.fillRect(0,0,W,H);
+ const rg=g.createRadialGradient(W/2,H*.35,10,W/2,H*.35,H*.6);rg.addColorStop(0,'rgba(255,255,255,.35)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';
+ for(const r of TR){const y=((r.y+t*r.v)%1.3-.15)*H,h=r.h*H,x=r.l*lw+6,w=lw-12,gr=g.createLinearGradient(x,y,x+w,y+h);PAL[r.p].forEach((c,k,a)=>gr.addColorStop(k/(a.length-1),c));g.globalAlpha=.5;g.fillStyle=gr;g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,16);else g.rect(x,y,w,h);g.fill();g.globalAlpha=.7;g.strokeStyle='#fff';g.lineWidth=2;g.stroke();g.globalAlpha=1;g.font=Math.min(w,h)*.55+'px serif';g.fillStyle='#fff';g.fillText(r.e,x+w/2,y+h/2)}g.restore()}
+show(S.name?'menu':'login');upd();AD.init();
+</script></body></html>
+

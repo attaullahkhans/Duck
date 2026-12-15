@@ -1,0 +1,123 @@
+name: Build Play Store release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Validate release secrets and Firebase config
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+          ADMOB_REWARDED_ID: ${{ secrets.ADMOB_REWARDED_ID }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for v in ADMOB_APP_ID ADMOB_BANNER_ID ADMOB_INTERSTITIAL_ID ADMOB_REWARDED_ID ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::$v is required for a Play Store release."; exit 1; fi
+          done
+          if [ ! -f google-services.json ]; then echo '::error::google-services.json is required for Firebase Google sign-in.'; exit 1; fi
+          [[ "$ADMOB_APP_ID" =~ ^ca-app-pub-[0-9]{16}~[0-9]{10}$ ]] || { echo '::error::ADMOB_APP_ID format is invalid.'; exit 1; }
+          for id in "$ADMOB_BANNER_ID" "$ADMOB_INTERSTITIAL_ID" "$ADMOB_REWARDED_ID"; do
+            [[ "$id" =~ ^ca-app-pub-[0-9]{16}/[0-9]{10}$ ]] || { echo '::error::An AdMob unit ID format is invalid.'; exit 1; }
+          done
+          mkdir -p "$RUNNER_TEMP/ducktrail"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/ducktrail/upload-key.jks"
+          test -s "$RUNNER_TEMP/ducktrail/upload-key.jks"
+      - name: Build signed Android App Bundle and APK
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+          ADMOB_REWARDED_ID: ${{ secrets.ADMOB_REWARDED_ID }}
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/ducktrail/upload-key.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          mkdir -p www assets
+          cp index.html www/index.html
+          printf "window.DUCKTRAIL_ADMOB_CONFIG={test:false,banner:'%s',interstitial:'%s',rewarded:'%s'};\n" "$ADMOB_BANNER_ID" "$ADMOB_INTERSTITIAL_ID" "$ADMOB_REWARDED_ID" > www/admob-config.js
+          for f in duck.png quack.mp3 piano.mp3; do if [ -f "$f" ]; then cp "$f" www/; fi; done
+          for f in icon-only.png icon-foreground.png icon-background.png splash.png; do if [ -f "$f" ]; then cp "$f" assets/; fi; done
+          if [ -f assets/splash.png ]; then cp assets/splash.png assets/splash-dark.png; fi
+          cat > package.json <<'JSON'
+          {"name":"ducktrail","version":"1.0.0","private":true,"dependencies":{"@capacitor-community/admob":"^8.0.0","@capacitor-firebase/authentication":"^8.6.0","@capacitor/android":"^8.0.0","@capacitor/app":"^8.0.0","@capacitor/core":"^8.0.0"},"devDependencies":{"@capacitor/assets":"^3.0.5","@capacitor/cli":"^8.0.0","esbuild":"^0.24.0"}}
+          JSON
+          cat > capacitor.config.json <<'JSON'
+          {"appId":"com.ducktrail.game","appName":"Ducktrail","webDir":"www","backgroundColor":"#4a22a8","plugins":{"FirebaseAuthentication":{"providers":["google.com"],"skipNativeAuth":true}}}
+          JSON
+          npm install
+          npx cap add android
+          npx esbuild native-auth-entry.js --bundle --platform=browser --format=iife --outfile=www/capacitor-firebase-authentication.js
+          npx esbuild admob-entry.js --bundle --platform=browser --format=iife --outfile=www/admob-plugin.js
+          cp google-services.json android/app/google-services.json
+          sed -i "/classpath 'com.android.tools.build:gradle:/a\        classpath 'com.google.gms:google-services:4.4.2'" android/build.gradle
+          echo "apply plugin: 'com.google.gms.google-services'" >> android/app/build.gradle
+          sed -i '/ext {/a\    rgcfaIncludeGoogle = true' android/variables.gradle
+          echo 'window.DUCKTRAIL_NATIVE_GOOGLE_AUTH=true;' > www/ducktrail-native-config.js
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" "$M"
+          sed -i "s/versionCode [0-9]*/versionCode $GITHUB_RUN_NUMBER/" android/app/build.gradle
+          sed -i 's/versionName "[^"]*"/versionName "1.0.'"$GITHUB_RUN_NUMBER"'"/' android/app/build.gradle
+          F=$(find android/app/src/main/java -name MainActivity.java)
+          PKG=$(grep '^package' "$F")
+          printf '%s\nimport com.getcapacitor.BridgeActivity;\npublic class MainActivity extends BridgeActivity {\n  @Override public void onStart() {\n    super.onStart();\n    getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);\n  }\n}\n' "$PKG" > "$F"
+          npx capacitor-assets generate --android
+          npx cap sync android
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+            signingConfigs {
+              release {
+                storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+              }
+            }
+            buildTypes {
+              release { signingConfig signingConfigs.release }
+            }
+          }
+          GRADLE
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleRelease
+          cd ..
+          mkdir -p release
+          cp android/app/build/outputs/bundle/release/app-release.aab release/Ducktrail.aab
+          cp android/app/build/outputs/apk/release/app-release.apk release/Ducktrail.apk
+      - name: Package source with signed release files
+        run: |
+          mkdir -p package/.github/workflows
+          cp index.html duck.png icon-only.png icon-foreground.png icon-background.png splash.png google-services.json ducktrail-native-config.js admob-config.js native-auth-entry.js admob-entry.js build.yml package.json FIREBASE-GOOGLE-SETUP.md ADS_SETUP.md PLAY-STORE-RELEASE.md README-PHONE-STEPS.txt release/Ducktrail.aab release/Ducktrail.apk package/
+          cp .github/workflows/build.yml .github/workflows/play-store.yml package/.github/workflows/
+          (cd package && zip -qr ../release/Ducktrail-Project-with-APK-and-AAB.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ducktrail-Play-Store-release
+          path: release/*
+      - name: Publish release files on GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: play-build-${{ github.run_number }}
+          name: Ducktrail Play Store build ${{ github.run_number }}
+          files: |
+            release/Ducktrail.aab
+            release/Ducktrail.apk
+            release/Ducktrail-Project-with-APK-and-AAB.zip
+

@@ -1,0 +1,14 @@
+# Firebase Google sign-in
+
+The game now has Google sign-in in the login screen. Browser builds use Firebase's Google popup flow. Android APK builds use the native Firebase Authentication plugin and pass the Google ID token to the existing Firebase JavaScript Auth session, so Realtime Database continues to use the signed-in player.
+
+## Enable native sign-in in APK builds
+
+1. In Firebase Console, open **Project settings → General → Your apps → Android Ducktrail** for package `com.ducktrail.game`.
+2. Download `google-services.json` and put it in this project directory beside `index.html` and `build.yml`. Without this file, Android Google sign-in is disabled by the build.
+3. In **Authentication → Sign-in method**, enable Google. For web builds, add the website's host name under **Authentication → Settings → Authorized domains**.
+4. Confirm Firebase has an Android OAuth client for package `com.ducktrail.game` and the SHA-1 of the certificate that signs the APK you install. If you publish through Google Play, register the Play App Signing SHA-1 too, then download `google-services.json` again.
+5. Run the APK workflow. It copies the Firebase file into the generated Android app, bundles the Capacitor plugin bridge, and enables Google's native auth library.
+
+The downloaded config file is app configuration, not a service account key. Do not substitute a Firebase Admin SDK or service-account credential file.
+

@@ -1,30 +1,16 @@
-# Crystal Zoo Beats
+# Ducktrail
 
-This repository contains the GitHub Actions configuration for building the Crystal Zoo Beats Android app.
+Ducktrail is a Capacitor Android rhythm game with an illustrated Quranic stories roadmap. The app source and Android build workflows are in this repository.
 
-## Source archive required
+## Android test APK
 
-Upload the project archive named exactly `NoorTilesAndroid.zip` to the repository root. The archive supplied for this project contains a `NoorTilesAndroid/` folder with:
-- `www/index.html` — game UI and gameplay
-- `package.json` — Capacitor dependencies
-- `capacitor.config.json` — app name and application ID
-- `assets/` — app and splash artwork
-- `setup.sh` — local Android setup helper
+Pushes to `main`, `master`, and `codex/*` run **Build Ducktrail Test APK**. The workflow uses Google's sample ad units in test mode. Open **Actions → Build Ducktrail Test APK** and download the `Ducktrail-Test-APK` artifact after the run succeeds.
 
-## Build a test APK
+## Signed Play Store release
 
-1. Upload `NoorTilesAndroid.zip` to the repository root.
-2. Open **Actions**.
-3. Select **Build Crystal Zoo Beats APK**.
-4. Select **Run workflow** on the `main` branch.
-5. Download the `Crystal-Zoo-Beats-APK` artifact when the run completes.
+The manual **Build Play Store release** workflow creates a signed Android App Bundle (`Ducktrail.aab`), device-test APK, and source archive. Before running it, follow [PLAY-STORE-RELEASE.md](PLAY-STORE-RELEASE.md) to set the AdMob IDs and upload-key values as repository Actions secrets, and register the signing certificate in Firebase. The workflow does not submit the app to Google Play.
 
-The workflow builds a **debug APK for device testing**. It does not create a signed Play Store release or AAB.
+## Quran story roadmap
 
-## Local data
+Choose **Quran Prophets → واقعات کا راستہ** to explore numbered story stops. Each opens an Urdu summary and links to its Quran references. The app avoids depicting prophets and marks interpretive details as Quran based summaries.
 
-The project uses on-device storage. It does not require Firebase or a paid cloud database. Local progress is not synchronized between devices and may be lost if app data is cleared or the app is uninstalled.
-
-## Release checklist
-
-Before publishing, set a unique production Android application ID, create your own AdMob app/ad unit IDs if monetizing, review the privacy policy and Data safety declarations, and build a signed release AAB.
