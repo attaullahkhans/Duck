@@ -1,4 +1,206 @@
-5px solid #fff6;background:rgba(255,255,255,.1);font-size:30px}.fl small{display:block;font-size:12px}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ducktrail</title>
+<meta name="claude:search" content="Ducktrail is a touch rhythm piano-tiles game like Piano Tiles with 100 animal levels, daily gifts and coin rewards. Tap falling tiles in four lanes to play melodies. Five worlds (ocean, sky, jungle, farm, arctic) each have their own background animation, animal sounds and music. It has settings and a local leaderboard. Also known as a piano tiles clone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;700&family=Lilita+One&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#071a2b;--bg2:#0d3b3a;--gold:#e2b350;--ivory:#f6efdc;--em:#1f9d78;--ink:#06121d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="night"]{--bg1:#0b1033;--bg2:#2a1b5c;--gold:#f0c96a;--em:#6f7bff}
+:root[data-theme="sand"]{--bg1:#4a2f17;--bg2:#8a5a2b;--gold:#ffd98a;--em:#c9702a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;margin:0;background:var(--bg1);color:var(--ivory);font-family:Amiri,"Noto Naskh Arabic",Georgia,serif;overflow:hidden;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px 24px;overflow-y:auto;touch-action:pan-y}
+.scr.on{display:flex}
+h1{font-size:46px;margin:6vh 0 0;color:var(--gold);text-shadow:0 0 24px #e2b35066}
+h2{color:var(--gold);font-size:30px;margin:8px 0 14px}
+.ar{font-size:26px;color:var(--ivory);opacity:.85;margin:0 0 4vh}
+.btn{width:min(320px,86vw);padding:14px;margin:7px 0;border:2px solid var(--gold);border-radius:14px 4px 14px 4px;background:linear-gradient(#0d3b3acc,#071a2bcc);color:var(--ivory);font:700 21px Amiri,Georgia,serif;text-align:center;box-shadow:0 0 0 3px #00000055,inset 0 0 14px #e2b35033}
+.btn:active{transform:scale(.97);background:var(--em)}
+.btn.main{background:linear-gradient(var(--gold),#b98a2e);color:var(--ink)}
+.card{width:min(360px,92vw);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;margin:6px 0;border:1.5px solid var(--gold);border-radius:12px;background:#071a2bcc}
+.card.lock{opacity:.45}
+.card b{font-size:21px}.card small{display:block;opacity:.8}
+.stars{color:var(--gold);letter-spacing:2px;font-size:20px}
+.row{width:min(360px,92vw);display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:20px}
+input[type=range]{width:55%;accent-color:var(--gold)}
+input[type=text]{width:min(320px,86vw);padding:12px;border-radius:10px;border:2px solid var(--gold);background:#071a2bdd;color:var(--ivory);font:20px Amiri,serif;text-align:center;user-select:text}
+.seg{display:flex;gap:6px}.seg span{padding:6px 12px;border:1.5px solid var(--gold);border-radius:8px;font-size:17px}.seg .sel{background:var(--gold);color:var(--ink)}
+#hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:0;right:0;display:none;justify-content:space-between;padding:0 16px;font-size:24px;color:var(--gold);pointer-events:none;text-shadow:0 2px 6px #000}
+#combo{position:fixed;top:22%;left:0;right:0;text-align:center;font-size:40px;color:var(--ivory);opacity:0;pointer-events:none;text-shadow:0 0 18px var(--gold)}
+.ad{width:min(320px,86vw);height:50px;border:1px dashed #e2b35088;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:.7;margin-top:auto}
+#inter{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9;text-align:center;font-size:22px}
+h1{background:linear-gradient(100deg,#fff6c8,#e2b350 30%,#fff 50%,#e2b350 70%,#b98a2e);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px #ffd66b99);animation:sh 4s linear infinite;font-size:52px}
+@keyframes sh{to{background-position:-220% 0}}
+@keyframes swp{0%,55%{left:-70%}100%{left:140%}}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.ar{animation:fl 3s ease-in-out infinite;font-size:30px;letter-spacing:4px}
+.scr.on{animation:pop .3s ease-out}
+.scr:not(#menu){background:linear-gradient(#020a1466,#020a14aa);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.btn,.card,.seg span{background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 38%,rgba(0,0,0,.28)),rgba(18,70,105,.55);border:1.5px solid rgba(255,255,255,.6);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 18px rgba(255,214,107,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn{position:relative;overflow:hidden;border-radius:20px;text-shadow:0 2px 4px #0008;transition:transform .12s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:swp 3.2s ease-in-out infinite;pointer-events:none}
+.btn:nth-of-type(2n)::after{animation-delay:1.1s}
+.btn.main{background:linear-gradient(160deg,#fff3b8,#e2b350 45%,#a87a22);color:#3a2605;text-shadow:0 1px 0 #fff8;box-shadow:0 8px 26px rgba(255,200,80,.45),inset 0 1px 0 #fff,inset 0 -4px 10px rgba(120,70,0,.35)}
+.btn:active,.card:active{transform:scale(.96)}
+.card{border-radius:16px}.card.lock{filter:grayscale(.8)}
+.seg .sel{background:linear-gradient(160deg,#fff3b8,#e2b350);color:#3a2605;border-color:#fff}
+.stars{text-shadow:0 0 10px var(--gold)}
+#hud span{font-size:28px;text-shadow:0 0 12px var(--gold),0 2px 6px #000}
+h1,h2,.btn,#hud,#combo,.card b,#lt{font-family:'Lilita One',Amiri,Georgia,sans-serif;font-weight:400;letter-spacing:1px}
+h2{font-size:34px;background:linear-gradient(100deg,#fff6c8,#e2b350 40%,#fff 55%,#e2b350);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #ffd66b88);animation:sh 5s linear infinite;margin:6px 0 12px}
+.btn{font-size:24px}
+.gem{width:84px;filter:drop-shadow(0 0 16px #7fe0ff);animation:fl 3s ease-in-out infinite;margin-top:3vh}
+.tro{width:70px;filter:drop-shadow(0 0 12px #ffd66b);animation:fl 3s ease-in-out infinite}
+#load{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#0b7a99,#03162a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s,visibility .5s}
+#load.off{opacity:0;visibility:hidden}
+#load .gem{width:130px;margin:0;animation:lp 1.6s ease-in-out infinite}
+@keyframes lp{50%{transform:scale(1.14) rotate(6deg);filter:drop-shadow(0 0 30px #bff4ff)}}
+#lt{font-size:40px;color:#fff3b8;text-shadow:0 0 18px #ffd66b}
+.bar{width:min(260px,70vw);height:14px;border-radius:9px;border:2px solid #fff8;overflow:hidden;background:#0006}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fe0ff,#fff3b8,#e2b350);box-shadow:0 0 14px #ffd66b}
+#tip{opacity:.85;font-size:19px;text-align:center;padding:0 24px;max-width:340px}
+h1{text-align:center;line-height:1.05}
+#top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:center}
+#coins,#giftb{padding:8px 14px;border-radius:20px;font:400 22px 'Lilita One',sans-serif;background:rgba(0,0,0,.4);border:1.5px solid #ffd66b;box-shadow:0 0 14px #ffd66b55}
+#giftb.hot{animation:wig 1.1s ease-in-out infinite;box-shadow:0 0 22px #ffd66b;background:linear-gradient(#ff8a8a,#c0392b)}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(12deg)}90%{transform:rotate(-8deg)}}
+@keyframes bp{50%{transform:scale(1.045)}}
+.btn.main{animation:bp 2s ease-in-out infinite}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(360px,92vw);margin-bottom:12px}
+.day{text-align:center;padding:10px 2px;border-radius:14px;border:1.5px solid #fff6;background:rgba(255,255,255,.1);font-size:26px}
+.day b{display:block;font:400 18px 'Lilita One',sans-serif;color:#fff3b8}.day small{display:block;font-size:13px;opacity:.7}
+.day.now{border-color:#ffd66b;box-shadow:0 0 18px #ffd66b;animation:bp 1.2s infinite}.day.got{opacity:.45}
+.card{position:relative;overflow:hidden;animation:cardin .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes cardin{from{opacity:0;transform:translateX(-40px) scale(.9)}}
+.card.sil{background:linear-gradient(110deg,#8d97a1,#e9eff3 38%,#fff 50%,#a9b2ba 62%,#868f98);background-size:260% 100%;animation:cardin .45s both,sil 3s linear infinite;color:#14202b;text-shadow:0 1px 0 #fff8}
+@keyframes sil{to{background-position:-260% 0}}
+.card.sil .stars{color:#14202b;text-shadow:none;font-size:22px}
+.card.shake{animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.card.buy{animation:buy .6s}
+@keyframes buy{50%{transform:scale(1.08);box-shadow:0 0 30px #ffd66b}}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);transform:translateX(-50%) translateY(30px);opacity:0;padding:12px 18px;border-radius:16px;background:rgba(0,0,0,.82);border:1.5px solid #ffd66b;z-index:30;font-size:19px;text-align:center;max-width:86vw;pointer-events:none;transition:.3s}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#coins{cursor:pointer}
+#pg{position:fixed;top:calc(env(safe-area-inset-top,0px) + 46px);left:16px;right:16px;height:10px;border-radius:6px;background:#0007;border:1px solid #fff6;display:none;overflow:hidden;z-index:2;pointer-events:none}
+#pgi{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fe0ff,#ffd66b)}
+.pbar{width:min(360px,92vw);height:12px;border-radius:7px;border:1.5px solid #fff8;background:#0006;overflow:hidden;margin-top:4px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#7fe0ff,#ffd66b);transition:width .6s}
+.cf{position:fixed;top:-40px;animation:cfl 3s linear forwards;pointer-events:none;z-index:8}
+@keyframes cfl{to{transform:translateY(112vh) rotate(540deg)}}
+.cell{display:inline-block;margin:4px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid #fff5;text-align:center}
+.cell small{display:block;opacity:.75;font-size:14px}.cell b{font:400 19px 'Lilita One',sans-serif}
+.bigcoin{width:96px;height:96px;margin:12px auto 4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c8,#e2b350 55%,#9b6f1a);border:4px solid #fff;box-shadow:0 0 30px #ffd66b,inset 0 0 14px #fff8;display:flex;align-items:center;justify-content:center;font-size:52px;animation:fl 2.5s ease-in-out infinite}
+#os i{font-style:normal;display:inline-block;opacity:.25;transform:scale(.8);color:#fff}
+#os i.on{color:#ffd66b;text-shadow:0 0 20px #ffd66b;animation:starpop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes starpop{from{opacity:0;transform:scale(0) rotate(-200deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+#load{overflow:hidden}
+#ground{position:absolute;bottom:26%;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#fff7,transparent)}
+#duck{position:absolute;bottom:calc(26% + 2px);left:-20%;font-size:70px;animation:walk 2.7s linear forwards,wad .32s ease-in-out infinite alternate;transition:opacity .5s}
+@keyframes walk{to{left:44%}}
+@keyframes wad{from{transform:rotate(-12deg) translateY(0)}to{transform:rotate(12deg) translateY(-10px)}}
+#load #logo{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:scale(.2)}
+#load.show #logo{animation:logoin 1.2s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes logoin{to{opacity:1;transform:scale(1)}}
+#load.show #duck{animation:none;left:44%;opacity:0}
+#load .bar,#load #tip{transition:opacity 1.4s}
+#load.show .bar,#load.show #tip{opacity:0}
+@keyframes march{from{left:-70px}to{left:100%}}
+#parade{position:absolute;bottom:92px;left:0;right:0;height:56px;pointer-events:none}
+#parade span{position:absolute;bottom:0;font-size:44px}
+.mode{display:flex;align-items:center;gap:14px;width:min(360px,92vw);padding:16px;margin:9px 0;border-radius:22px;border:2px solid #fff9;position:relative;overflow:hidden;animation:cardin .5s both;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 #fff8}
+.mode::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:swp 3.4s ease-in-out infinite}
+.mode b{font:400 26px 'Lilita One',sans-serif;display:block}.mode small{opacity:.9;font-size:16px}
+.mode .mi{font-size:50px;animation:fl 2.4s ease-in-out infinite}
+.m1{background:linear-gradient(135deg,#1f9d78,#0b5d4a)}.m2{background:linear-gradient(135deg,#3a86d9,#1b3f8f);animation-delay:.12s}.m3{background:linear-gradient(135deg,#6b7480,#3b4350);animation-delay:.24s;opacity:.85}
+.rib{position:absolute;top:10px;right:-28px;transform:rotate(35deg);background:#ffd66b;color:#3a2605;padding:2px 34px;font:400 14px 'Lilita One',sans-serif}
+#lcard{width:min(340px,90vw);margin:10px 0;padding:14px;border-radius:24px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.06)),rgba(18,70,105,.6);border:2px solid #fff8;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#lem{font-size:92px;animation:fl 2.4s ease-in-out infinite}
+#lw{font:400 44px 'Lilita One',sans-serif;letter-spacing:6px;min-height:62px;color:#fff3b8}
+#lw[dir=rtl]{letter-spacing:0;font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',Amiri,serif;font-size:42px;line-height:1.9}
+#lopts{display:flex;gap:12px;margin:8px 0}
+.opt{width:84px;height:84px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;font-size:38px}
+#duck{left:-30%}#duck img{height:120px;display:block}
+@keyframes walk{to{left:42%}}
+#load.show #duck{animation:hop .45s ease-in-out 3;left:42%;opacity:1}
+@keyframes hop{50%{transform:translateY(-28px)}}
+#qb{position:absolute;left:46%;bottom:calc(26% + 150px);opacity:0;padding:6px 16px;border-radius:18px;background:#fff;color:#07202e;font:400 24px 'Lilita One',sans-serif;box-shadow:0 0 20px #fff8}
+#load.show #qb{animation:qpop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes qpop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+html,body{font-family:Fredoka,'Lilita One',Amiri,Georgia,sans-serif}
+h1{font-size:clamp(34px,10vw,56px)}.l1{display:block;font-size:.5em;letter-spacing:.22em}.l2{display:block;font-size:1.3em;letter-spacing:.06em}
+.gem{width:clamp(56px,17vw,92px)}
+.btn{width:min(340px,88vw);font-size:clamp(18px,5vw,24px)}
+.ar{font-size:clamp(15px,4.4vw,26px);margin-bottom:2vh}
+#cover{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;pointer-events:none;z-index:0}
+#menu>*:not(#cover){z-index:1}
+.b-lead{background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.05) 40%,rgba(0,0,0,.25)),#8e44ad}
+.b-set{background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.05) 40%,rgba(0,0,0,.25)),#2980d9}
+.b-user{background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.05) 40%,rgba(0,0,0,.25)),#16a085}
+.b-quit{background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.05) 40%,rgba(0,0,0,.25)),#d63a3a}
+.scr.on .btn{animation:btnin .5s cubic-bezier(.2,1.4,.4,1) both}
+.scr.on .btn:nth-of-type(2){animation-delay:.08s}.scr.on .btn:nth-of-type(3){animation-delay:.16s}.scr.on .btn:nth-of-type(4){animation-delay:.24s}.scr.on .btn:nth-of-type(5){animation-delay:.32s}
+.scr.on .btn.main{animation:btnin .5s cubic-bezier(.2,1.4,.4,1) both,bp 2s ease-in-out .6s infinite}
+.scr.on .btn.big{animation:btnin .5s both,bp 1.6s ease-in-out .6s infinite,halo 1.6s ease-in-out .6s infinite;font-size:clamp(24px,7vw,34px);padding:16px}
+.btn.big::after{width:55%;animation:swp 2s ease-in-out infinite}
+@keyframes btnin{from{opacity:0;transform:translateY(30px) scale(.9)}}
+@keyframes halo{50%{box-shadow:0 0 38px 8px rgba(255,214,107,.85),0 8px 26px rgba(255,200,80,.5)}}
+.btn.shake{animation:shk .4s!important}
+.rip{position:absolute;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(14);opacity:0}}
+#giftb{position:relative}
+#giftb.hot::before{content:"";position:absolute;inset:-22px;z-index:-1;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.7),transparent 25%,rgba(255,214,107,.95) 50%,transparent 75%,rgba(255,255,255,.7));filter:blur(7px);animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fc{position:fixed;z-index:40;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c8,#e2b350 60%,#9b6f1a);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;pointer-events:none;animation:fly 1s cubic-bezier(.5,0,.8,.6) both}
+@keyframes fly{0%{transform:scale(.3)}25%{transform:scale(1.2)}100%{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:.3}}
+.fp{position:fixed;z-index:40;font:400 44px 'Lilita One',sans-serif;color:#ffd66b;text-shadow:0 0 14px #000,0 0 20px #ffd66b;animation:rise 1.1s ease-out both;pointer-events:none}
+@keyframes rise{to{transform:translateY(-70px);opacity:0}}
+#coins.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.35);box-shadow:0 0 30px #ffd66b}}
+#cap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);left:0;right:0;text-align:center;display:none;color:#fff;font:700 17px Fredoka,sans-serif;text-shadow:0 2px 6px #000,0 0 12px #ffd66b;pointer-events:none;z-index:2}
+.an{font:400 26px 'Lilita One',sans-serif;color:#fff3b8;text-shadow:0 0 12px #ffd66b}
+.qp{width:min(340px,90vw);text-align:center;padding:24px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.05)),rgba(20,50,90,.92);border:2px solid #fff9;box-shadow:0 0 40px #000;animation:pop .3s ease-out}
+.qe{font-size:64px;animation:fl 2s ease-in-out infinite}
+@media(max-height:660px){.ar,#parade{display:none}.gem{width:52px}.btn{padding:10px;margin:5px 0}h1{margin-top:2vh}}
+@media(max-width:340px){#giftb,#coins{font-size:16px;padding:6px 10px}}
+@keyframes sh3{to{background-position:-300% 0}}
+h1,#stitle{background:var(--lg,linear-gradient(100deg,#ff512f,#f09819,#fff,#f09819,#dd2476));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:sh3 4s linear infinite}
+#strips{position:absolute;inset:0;display:flex;z-index:0}
+#strips i{flex:1;transform:translateY(-102%);animation:sdrop .7s cubic-bezier(.2,.9,.3,1) forwards}
+#strips i:nth-child(1){background:linear-gradient(#ff5f6d,#ffc371)}#strips i:nth-child(2){background:linear-gradient(#ffc371,#43e97b);animation-delay:.15s}#strips i:nth-child(3){background:linear-gradient(#43e97b,#38f9d7);animation-delay:.3s}#strips i:nth-child(4){background:linear-gradient(#4facfe,#7a5cff);animation-delay:.45s}#strips i:nth-child(5){background:linear-gradient(#a76bff,#ff6ec4);animation-delay:.6s}
+@keyframes sdrop{to{transform:none}}@keyframes sup{to{transform:translateY(-102%)}}
+#load.out #strips i{animation:sup .6s ease-in forwards}
+#load.out #strips i:nth-child(2){animation-delay:.12s}#load.out #strips i:nth-child(3){animation-delay:.24s}#load.out #strips i:nth-child(4){animation-delay:.36s}#load.out #strips i:nth-child(5){animation-delay:.48s}
+#load.out #ground,#load.out #duck,#load.out #stitle,#load.out #ltxt,#load.out #lbar,#load.out #sbot,#load.out #qb{opacity:0;transition:opacity .4s}
+#stitle{position:absolute;top:18%;left:0;right:0;text-align:center;font:400 clamp(40px,13vw,72px) 'Lilita One',sans-serif;opacity:0;transform:scale(.4);z-index:2;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+#load.show #stitle{animation:logoin 1s cubic-bezier(.2,1.5,.4,1) forwards,sh3 4s linear infinite}
+#lbar{position:absolute;bottom:17%;left:50%;width:min(280px,72vw);transform:translateX(-50%);height:14px;border-radius:9px;border:2px solid #fff;background:rgba(0,0,0,.35);overflow:hidden;z-index:2}
+#lb2{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff3b8,#ffd66b,#fff)}
+#ltxt{position:absolute;bottom:21%;left:0;right:0;text-align:center;font:700 18px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);z-index:2}
+#sbot{position:absolute;bottom:5%;left:0;right:0;text-align:center;font:500 15px Fredoka,sans-serif;color:#fff;opacity:.9;z-index:2}
+#load #duck,#load #qb,#load #ground{z-index:2}
+#pg{overflow:visible;height:18px;top:calc(env(safe-area-inset-top,0px) + 44px)}
+#pgi{position:relative;border-radius:6px;background:linear-gradient(90deg,#ff5f6d,#ffc371,#43e97b,#4facfe,#a76bff,#ff5f6d);background-size:200% 100%;animation:sh2 2s linear infinite}
+@keyframes sh2{to{background-position:-200% 0}}
+#pgi::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 6px #ffd66b,0 0 22px 10px rgba(255,255,255,.8);animation:spk .35s ease-in-out infinite alternate}
+@keyframes spk{to{transform:scale(1.5);opacity:.7}}
+.ps{position:absolute;top:0;font-size:15px;line-height:18px;transform:translateX(-110%);color:rgba(255,255,255,.35);transition:.3s}
+.ps.lit{transform:translateX(-110%) scale(1.4)}
+.ps.lit.s1,.sm.on.s1{color:#cd7f32;text-shadow:0 0 8px #cd7f32}.ps.lit.s2,.sm.on.s2{color:#d6dce2;text-shadow:0 0 8px #fff}.ps.lit.s3,.sm.on.s3{color:#ffd400;text-shadow:0 0 10px #ffd400}.ps.lit.s4,.sm.on.s4{color:#e6f7ff;text-shadow:0 0 12px #7fe0ff}.ps.lit.s5,.sm.on.s5{color:#7fe0ff;text-shadow:0 0 14px #ff9ad5,0 0 8px #7fe0ff}
+.sm{font-style:normal;color:#555}.card .sm{font-size:17px}
+#os i.sm{color:#555;opacity:.4;transform:scale(.8)}
+#os i.on.s1{color:#cd7f32}#os i.on.s2{color:#d6dce2}#os i.on.s3{color:#ffd400}#os i.on.s4{color:#e6f7ff}#os i.on.s5{color:#7fe0ff}
+#os i.on{opacity:1;animation:starpop .7s cubic-bezier(.2,1.6,.4,1) both}
+#os{font-size:40px}
+#pbtn,#back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(0,0,0,.3)),#2980d9;border:2px solid #fff9;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:5;font-size:20px;color:#fff}
+#pbtn{left:50%;transform:translateX(-50%)}#back{left:12px}
+.lbl{font:700 16px Fredoka,sans-serif;opacity:.85;margin:10px 0 4px}
+#avatar{width:104px;height:104px;border-radius:50%;border:4px solid #ffd66b;background:#0b3d6b center/cover;display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 0 22px rgba(255,214,107,.6);margin:6px 0}
+#fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(360px,92vw);margin-bottom:12px}
+.fl{text-align:center;padding:8px 2px;border-radius:12px;border:1.5px solid #fff6;background:rgba(255,255,255,.1);font-size:30px}.fl small{display:block;font-size:12px}
 #hero{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
 #hero span{font-size:min(72vw,46vh);filter:blur(7px) drop-shadow(0 0 30px rgba(255,255,255,.5));opacity:.55;animation:jelly 2.2s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes jelly{0%,100%{transform:scale(1,1)}20%{transform:scale(.88,1.14)}40%{transform:scale(1.12,.88)}60%{transform:scale(.95,1.06)}80%{transform:scale(1.04,.97)}}
@@ -104,6 +306,7 @@ h1,#stitle{filter:drop-shadow(3px 0 0 #3b1a5a) drop-shadow(-3px 0 0 #3b1a5a) dro
 #profile .btn{max-width:100%;white-space:normal}.profile-card{width:min(470px,95vw);padding:clamp(14px,4vw,24px);border-radius:28px;border:1px solid #fff8;background:linear-gradient(145deg,#122c54ef,#251845f2);box-shadow:0 0 26px #7fe0ff44}
 #moreGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(500px,94vw);margin:10px auto}
 .more-item{min-height:76px;border:1px solid #fff8;border-radius:18px;background:linear-gradient(140deg,#253f7d,#5333a0);color:#fff;font:700 17px Fredoka,sans-serif;box-shadow:0 0 17px #7e5cff55;cursor:pointer}
+.account-state{margin:12px auto 2px;text-align:center;font:500 15px Fredoka,sans-serif;opacity:.9;overflow-wrap:anywhere}
 #countdown{position:fixed;inset:0;z-index:15;display:none;align-items:center;justify-content:center;background:#07112d88;color:#fff;font:700 clamp(70px,25vw,140px) 'Lilita One',sans-serif;text-shadow:0 0 20px #fff,0 0 55px #ffe483;pointer-events:none}
 #countdown.on{display:flex;animation:countPop .75s ease both}@keyframes countPop{from{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.18)}to{opacity:0;transform:scale(.9)}}
 .demo-stage{position:relative;width:min(390px,92vw);height:min(48vh,350px);overflow:hidden;border:2px solid #fff9;border-radius:26px;background:linear-gradient(#185da1,#291956 65%,#301a66);box-shadow:0 0 30px #7ce9ff66}
@@ -152,7 +355,10 @@ h1,#stitle{filter:drop-shadow(3px 0 0 #3b1a5a) drop-shadow(-3px 0 0 #3b1a5a) dro
  <div class="lbl">Country</div><div class="btn" id="cbtn" style="margin:4px 0">🏳️ Choose country</div>
  <div class="lbl">Age</div><div class="seg" id="age" style="flex-wrap:wrap;justify-content:center"><span data-v="u8">Under 8</span><span data-v="8-12">8-12</span><span data-v="13-17">13-17</span><span data-v="18+">18+</span></div>
  <div class="lbl">Gender</div><div class="seg" id="gen"><span data-v="boy">👦 Boy</span><span data-v="girl">👧 Girl</span><span data-v="other">🙂 Other</span></div>
-  <div class="btn main" id="psave" style="margin-top:16px">Save profile</div></div></div>
+  <div class="btn main" id="psave" style="margin-top:16px">Save profile</div>
+  <div id="accountState" class="account-state" aria-live="polite"></div>
+  <div class="btn" id="accountAction">Sign in or create account</div>
+  <div class="btn" id="signoutAction" style="display:none">Sign out</div></div></div>
 <div class="scr" id="flags" style="z-index:9;background:#020a14f4"><h2>Select your country</h2><div id="fgrid"></div><div class="btn" id="fclose">Close</div></div>
 <div class="scr" id="pausep" style="z-index:12;background:#020a14dd;justify-content:center"><div class="qp"><h2>Paused</h2><div class="btn main" id="pres">▶ Resume</div><div class="btn b-set" id="prst">↻ Restart</div><div class="btn b-quit" id="pq">✖ Quit level</div></div></div>
  <div class="scr" id="levels"><h2>🗺️ Ducktrail Map</h2><div id="lc" class="stars"></div><div id="list"></div><div class="btn" data-go="modes">Back</div></div>
@@ -189,7 +395,7 @@ const save=()=>{try{localStorage.setItem('noor',JSON.stringify(S))}catch(e){}};
 const FB='https://duck-1e2ac-default-rtdb.firebaseio.com';
 const firebaseConfig={apiKey:'AIzaSyBV70jC_BDYObusk5FQNjFJxYFOR8fhEIU',authDomain:'duck-1e2ac.firebaseapp.com',databaseURL:FB,projectId:'duck-1e2ac',storageBucket:'duck-1e2ac.firebasestorage.app',messagingSenderId:'202119808234',appId:'1:202119808234:web:7c34124c1db21fa4fb0393'};
 let fbAuth=null,fbDb=null,fbUser=null,fbBoot=Promise.resolve(null);
-try{firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.database();fbAuth.onAuthStateChanged(user=>{fbUser=user||null;if(user){S.uid=user.uid;save();if(S.name)$('#who').textContent='👤 '+S.name}else fbBoot=fbAuth.signInAnonymously().then(c=>c.user).catch(e=>{console.warn('Firebase anonymous auth failed',e);return null})})}catch(e){console.warn('Firebase could not initialize',e)}
+try{firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.database();fbAuth.onAuthStateChanged(user=>{fbUser=user||null;if(user){S.uid=user.uid;save();if(S.name)$('#who').textContent='👤 '+S.name;if(cur==='profile')paintProfile()}else if(!localStorage.getItem('ducktrailSignedOut'))fbBoot=fbAuth.signInAnonymously().then(c=>c.user).catch(e=>{console.warn('Firebase anonymous auth failed',e);return null});if(cur==='profile')paintProfile()})}catch(e){console.warn('Firebase could not initialize',e)}
 const WORLDS=[
 {n:'Ocean',k:'bubble',c:['#03304a','#0b7a99'],h:'#06506b',a:['🐠','🐟','🐡','🐙','🦀','🐬','🐳','🦈','🐢','🦑','🦐','🐚','🦞','🐋','🐧','🐊','🐸','🦆','🦢','🐌']},
 {n:'Sky',k:'air',c:['#2a6fd6','#bfe3ff'],h:'#5fa86a',a:['🐦','🦜','🦅','🦉','🦆','🦢','🦩','🐥','🐔','🦃','🦚','🐤','🐓','🦇','🐝','🦋','🐞','🦗','🐧','🐣']},
@@ -506,21 +712,23 @@ async function postScore(){if(!fbDb||!fbUser)return;const localBest=S.board.redu
 async function topWorld(){if(!fbDb)throw new Error('Firebase unavailable');const snap=await fbDb.ref('scores').orderByChild('s').limitToLast(50).once('value');const rows=[];snap.forEach(child=>rows.push(child.val()));return rows.sort((a,b)=>(b.s||0)-(a.s||0))}
 const CT=[['PK','Pakistan'],['IN','India'],['BD','Bangladesh'],['SA','Saudi Arabia'],['AE','UAE'],['TR','Turkey'],['EG','Egypt'],['ID','Indonesia'],['MY','Malaysia'],['GB','United Kingdom'],['US','United States'],['CA','Canada'],['AU','Australia'],['DE','Germany'],['FR','France'],['ES','Spain'],['IT','Italy'],['BR','Brazil'],['MX','Mexico'],['CN','China'],['JP','Japan'],['KR','Korea'],['RU','Russia'],['NG','Nigeria'],['ZA','South Africa'],['KE','Kenya'],['AF','Afghanistan'],['IR','Iran'],['IQ','Iraq'],['QA','Qatar'],['KW','Kuwait'],['OM','Oman'],['JO','Jordan'],['MA','Morocco'],['DZ','Algeria'],['NP','Nepal'],['LK','Sri Lanka'],['PH','Philippines'],['TH','Thailand'],['VN','Vietnam'],['NL','Netherlands'],['SE','Sweden']];
 function flag(cc){return [...cc].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join('')}
-function paintProfile(){$('#pname').value=S.name||'';const a=$('#avatar');if(S.av){a.style.backgroundImage='url('+S.av+')';$('#avt').textContent=''}else{a.style.backgroundImage='';$('#avt').textContent='🦆'}$('#cbtn').textContent=S.cc?flag(S.cc)+' '+(CT.find(c=>c[0]==S.cc)||[0,''])[1]:'🏳️ Choose country';seg('#age','age');seg('#gen','gen')}
+function paintProfile(){$('#pname').value=S.name||'';const a=$('#avatar');if(S.av){a.style.backgroundImage='url('+S.av+')';$('#avt').textContent=''}else{a.style.backgroundImage='';$('#avt').textContent='🦆'}$('#cbtn').textContent=S.cc?flag(S.cc)+' '+(CT.find(c=>c[0]==S.cc)||[0,''])[1]:'🏳️ Choose country';seg('#age','age');seg('#gen','gen');const signed=!!(fbUser&&!fbUser.isAnonymous);$('#accountState').textContent=signed?'Connected: '+(fbUser.email||fbUser.displayName||'Google account'):(fbUser&&fbUser.isAnonymous?'Guest account — progress is only linked to this device.':'Not connected to an account.');$('#accountAction').style.display=signed?'none':'block';$('#signoutAction').style.display=signed?'block':'none'}
 $('#pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);S.av=c.toDataURL('image/jpeg',.8);save();paintProfile()};im.src=r.result};r.readAsDataURL(f)};
 $('#cbtn').onclick=()=>{const g=$('#fgrid');g.innerHTML='';CT.forEach(([cc,n])=>{const d=document.createElement('div');d.className='fl';d.innerHTML=flag(cc)+'<small>'+n+'</small>';d.onclick=()=>{S.cc=cc;save();$('#flags').classList.remove('on');paintProfile()};g.appendChild(d)});$('#flags').classList.add('on')};
 $('#fclose').onclick=()=>$('#flags').classList.remove('on');
 $('#psave').onclick=async()=>{const n=$('#pname').value.trim();if(n.length<2){toast('Please enter a name');return}S.name=n;save();$('#who').textContent='👤 '+n;try{if(fbUser){if(!fbUser.isAnonymous)await fbUser.updateProfile({displayName:n});await fbDb.ref('users/'+fbUser.uid).update({n,cc:S.cc||''})}}catch(e){console.warn('Profile sync failed',e)}toast('Profile saved!');show('menu')};
 function afterLogin(){$('#who').textContent='👤 '+S.name;save();show('profile')}
 function authMessage(e){const m={'auth/invalid-email':'Enter a valid email address.','auth/user-not-found':'No account was found for that email.','auth/wrong-password':'That password is incorrect.','auth/invalid-credential':'Email or password is incorrect.','auth/email-already-in-use':'An account already uses this email. Try signing in.','auth/weak-password':'Choose a password with at least 6 characters.','auth/network-request-failed':'Could not reach Firebase. Check your internet connection.','auth/too-many-requests':'Too many attempts. Please wait and try again.','auth/popup-closed-by-user':'Google sign-in was closed before it finished.','auth/popup-blocked':'Allow pop-ups for this game, then try Google sign-in again.','auth/unauthorized-domain':'Add this website domain under Firebase Authentication → Settings → Authorized domains.','auth/invalid-api-key':'The Firebase web API key is invalid. Check the app Firebase configuration.','auth/app-not-authorized':'This app is not authorized for this Firebase project. Check its package name and signing SHA-1.','auth/operation-not-allowed':'Google sign-in is not enabled for this Firebase project.','auth/native-config-missing':'Android Google sign-in needs google-services.json. Add the Android app config beside index.html and rebuild the APK.','auth/account-exists-with-different-credential':'This email already uses another sign-in method. Sign in with that method first.'};return m[e.code]||('Google/Firebase sign-in failed'+(e.code?' ('+e.code+')':'')+'. Check Firebase provider, Android SHA-1, and google-services.json.')}
-async function finishAuth(user,name){fbUser=user;S.uid=user.uid;S.name=name||user.displayName||(user.email?user.email.split('@')[0]:'Guest');if(S.name.length>14)S.name=S.name.slice(0,14);save();try{if(!user.isAnonymous)await user.updateProfile({displayName:S.name});await fbDb.ref('users/'+user.uid).update({n:S.name,cc:S.cc||''})}catch(e){console.warn('User profile sync failed',e)}afterLogin()}
-async function emailAuth(create){if(!fbAuth){toast('Firebase is unavailable. Check your internet connection.');return}const email=$('#uemail').value.trim(),pass=$('#upass').value,name=$('#uname').value.trim();if(create&&name.length<2){toast('Enter a player name first');return}if(!email||!pass){toast('Enter your email and password');return}try{let user;if(create){const cred=firebase.auth.EmailAuthProvider.credential(email,pass);if(fbUser&&fbUser.isAnonymous)user=(await fbUser.linkWithCredential(cred)).user;else user=(await fbAuth.createUserWithEmailAndPassword(email,pass)).user}else user=(await fbAuth.signInWithEmailAndPassword(email,pass)).user;await finishAuth(user,create?name:(name||user.displayName||email.split('@')[0]))}catch(e){toast(authMessage(e))}}
+async function finishAuth(user,name){localStorage.removeItem('ducktrailSignedOut');fbUser=user;S.uid=user.uid;S.name=name||user.displayName||(user.email?user.email.split('@')[0]:'Guest');if(S.name.length>14)S.name=S.name.slice(0,14);save();try{if(!user.isAnonymous)await user.updateProfile({displayName:S.name});await fbDb.ref('users/'+user.uid).update({n:S.name,cc:S.cc||''})}catch(e){console.warn('User profile sync failed',e)}afterLogin()}
+async function emailAuth(create){if(!fbAuth){toast('Firebase is unavailable. Check your internet connection.');return}localStorage.removeItem('ducktrailSignedOut');const email=$('#uemail').value.trim(),pass=$('#upass').value,name=$('#uname').value.trim();if(create&&name.length<2){toast('Enter a player name first');return}if(!email||!pass){toast('Enter your email and password');return}try{let user;if(create){const cred=firebase.auth.EmailAuthProvider.credential(email,pass);if(fbUser&&fbUser.isAnonymous)user=(await fbUser.linkWithCredential(cred)).user;else user=(await fbAuth.createUserWithEmailAndPassword(email,pass)).user}else user=(await fbAuth.signInWithEmailAndPassword(email,pass)).user;await finishAuth(user,create?name:(name||user.displayName||email.split('@')[0]))}catch(e){toast(authMessage(e))}}
 let nativeGooglePluginPromise;
 async function getNativeGoogleAuth(){const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform()||!window.DUCKTRAIL_NATIVE_GOOGLE_AUTH)return null;let p=window.CapacitorFirebaseAuthentication||window.capacitorFirebaseAuthentication;let plugin=p&&(p.FirebaseAuthentication||p.default||p);if(plugin&&plugin.signInWithGoogle)return plugin;if(C.Plugins&&C.Plugins.FirebaseAuthentication)return C.Plugins.FirebaseAuthentication;if(!nativeGooglePluginPromise)nativeGooglePluginPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./capacitor-firebase-authentication.js';s.onload=()=>{const g=window.CapacitorFirebaseAuthentication||window.capacitorFirebaseAuthentication;const n=g&&(g.FirebaseAuthentication||g.default||g);resolve(n&&n.signInWithGoogle?n:(C.Plugins&&C.Plugins.FirebaseAuthentication)||null)};s.onerror=()=>reject(new Error('Native Google sign-in plugin could not load'));document.head.appendChild(s)});return await nativeGooglePluginPromise}
-async function googleAuth(){if(!fbAuth){toast('Firebase is unavailable. Check your internet connection.');return}try{let user;const C=window.Capacitor,isNative=!!(C&&C.isNativePlatform&&C.isNativePlatform()),native=await getNativeGoogleAuth();if(isNative&&!native){const e=new Error('Firebase Android config missing');e.code='auth/native-config-missing';throw e}if(native){const result=await native.signInWithGoogle({skipNativeAuth:true});const token=result&&result.credential&&result.credential.idToken;if(!token)throw new Error('Google did not return an ID token');const credential=firebase.auth.GoogleAuthProvider.credential(token);try{user=fbUser&&fbUser.isAnonymous?(await fbUser.linkWithCredential(credential)).user:(await fbAuth.signInWithCredential(credential)).user}catch(e){if(e.code!=='auth/credential-already-in-use'&&e.code!=='auth/email-already-in-use')throw e;user=(await fbAuth.signInWithCredential(credential)).user}}else{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});let result;if(fbUser&&fbUser.isAnonymous){try{result=await fbUser.linkWithPopup(provider)}catch(e){if(e.code!=='auth/credential-already-in-use'&&e.code!=='auth/email-already-in-use')throw e;result=await fbAuth.signInWithPopup(provider)}}else result=await fbAuth.signInWithPopup(provider);user=result.user}await finishAuth(user,$('#uname').value.trim()||user.displayName||(user.email||'').split('@')[0])}catch(e){console.warn('Google sign-in failed',e);toast(authMessage(e))}}
+async function googleAuth(){if(!fbAuth){toast('Firebase is unavailable. Check your internet connection.');return}localStorage.removeItem('ducktrailSignedOut');try{let user;const C=window.Capacitor,isNative=!!(C&&C.isNativePlatform&&C.isNativePlatform()),native=await getNativeGoogleAuth();if(isNative&&!native){const e=new Error('Firebase Android config missing');e.code='auth/native-config-missing';throw e}if(native){const result=await native.signInWithGoogle({skipNativeAuth:true});const token=result&&result.credential&&result.credential.idToken;if(!token)throw new Error('Google did not return an ID token');const credential=firebase.auth.GoogleAuthProvider.credential(token);try{user=fbUser&&fbUser.isAnonymous?(await fbUser.linkWithCredential(credential)).user:(await fbAuth.signInWithCredential(credential)).user}catch(e){if(e.code!=='auth/credential-already-in-use'&&e.code!=='auth/email-already-in-use')throw e;user=(await fbAuth.signInWithCredential(credential)).user}}else{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});let result;if(fbUser&&fbUser.isAnonymous){try{result=await fbUser.linkWithPopup(provider)}catch(e){if(e.code!=='auth/credential-already-in-use'&&e.code!=='auth/email-already-in-use')throw e;result=await fbAuth.signInWithPopup(provider)}}else result=await fbAuth.signInWithPopup(provider);user=result.user}await finishAuth(user,$('#uname').value.trim()||user.displayName||(user.email||'').split('@')[0])}catch(e){console.warn('Google sign-in failed',e);toast(authMessage(e))}}
 $('#ugoogle').onclick=googleAuth;
+$('#accountAction').onclick=()=>show('login');
+$('#signoutAction').onclick=async()=>{if(!fbAuth||!fbUser||fbUser.isAnonymous){show('login');return}localStorage.setItem('ducktrailSignedOut','1');try{await fbAuth.signOut();fbUser=null;S.name='';S.uid='';save();$('#who').textContent='👤 Sign in';toast('Signed out');show('login')}catch(e){localStorage.removeItem('ducktrailSignedOut');toast(authMessage(e))}};
 $('#usignin').onclick=()=>emailAuth(false);$('#uregister').onclick=()=>emailAuth(true);
-$('#ucont').onclick=async()=>{const n=$('#uname').value.trim();if(n.length<2){toast('Enter at least 2 letters');return}if(!fbAuth){S.name=n;afterLogin();return}try{const user=fbUser||fbAuth.currentUser||await fbBoot||(await fbAuth.signInAnonymously()).user;await finishAuth(user,n)}catch(e){toast(authMessage(e))}};
+$('#ucont').onclick=async()=>{const n=$('#uname').value.trim();if(n.length<2){toast('Enter at least 2 letters');return}if(!fbAuth){S.name=n;afterLogin();return}localStorage.removeItem('ducktrailSignedOut');try{const user=fbUser||fbAuth.currentUser||await fbBoot||(await fbAuth.signInAnonymously()).user;await finishAuth(user,n)}catch(e){toast(authMessage(e))}};
 function curLv(){for(let i=0;i<100;i++)if(!(S.clr||{})[i])return i;return 99}
 function goBack(){const b=BK[cur];if(b)show(b)}
 function pause(){if(!playing)return;playing=false;paused=true;bgm(0);pst=performance.now();for(const t of tiles)if(t.d==3){t.d=0;t.p=0}holds={};$('#pausep').classList.add('on')}
