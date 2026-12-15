@@ -35,15 +35,15 @@ jobs:
             [[ "$id" =~ ^ca-app-pub-[0-9]{16}/[0-9]{10}$ ]] || { echo '::error::An AdMob unit ID format is invalid.'; exit 1; }
           done
           mkdir -p "$RUNNER_TEMP/ducktrail"
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/ducktrail/upload-key.jks"
-          test -s "$RUNNER_TEMP/ducktrail/upload-key.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/ducktrail/upload-key.p12"
+          test -s "$RUNNER_TEMP/ducktrail/upload-key.p12"
       - name: Build signed Android App Bundle and APK
         env:
           ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
           ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
           ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
           ADMOB_REWARDED_ID: ${{ secrets.ADMOB_REWARDED_ID }}
-          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/ducktrail/upload-key.jks
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/ducktrail/upload-key.p12
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -84,6 +84,7 @@ jobs:
             signingConfigs {
               release {
                 storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
+                storeType 'PKCS12'
                 storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
                 keyAlias System.getenv('ANDROID_KEY_ALIAS')
                 keyPassword System.getenv('ANDROID_KEY_PASSWORD')
