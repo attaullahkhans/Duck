@@ -71,7 +71,7 @@ jobs:
           echo 'window.DUCKTRAIL_NATIVE_GOOGLE_AUTH=true;' > www/ducktrail-native-config.js
           M=android/app/src/main/AndroidManifest.xml
           sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" "$M"
-          sed -i "s/versionCode [0-9]*/versionCode $GITHUB_RUN_NUMBER/" android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode $((100 + GITHUB_RUN_NUMBER))/" android/app/build.gradle
           sed -i 's/versionName "[^"]*"/versionName "1.0.'"$GITHUB_RUN_NUMBER"'"/' android/app/build.gradle
           F=$(find android/app/src/main/java -name MainActivity.java)
           PKG=$(grep '^package' "$F")
@@ -98,6 +98,8 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk
           cd ..
           mkdir -p release
           cp android/app/build/outputs/bundle/release/app-release.aab release/Ducktrail.aab
