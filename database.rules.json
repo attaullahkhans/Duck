@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "scores": {
+      ".read": "auth != null",
+      ".indexOn": ["s"],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        "likesBy": {
+          "$liker": {
+            ".write": "auth != null && auth.uid === $liker && $uid !== auth.uid && !data.exists()",
+            ".validate": "newData.val() === true"
+          }
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
