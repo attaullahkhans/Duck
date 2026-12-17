@@ -12,3 +12,9 @@ The game now has Google sign-in in the login screen. Browser builds use Firebase
 
 The downloaded config file is app configuration, not a service account key. Do not substitute a Firebase Admin SDK or service-account credential file.
 
+## Realtime leaderboard and profile data
+
+The app uses Firebase Realtime Database at the project URL in `index.html`. Public leaderboard rows live under `scores/{uid}` and contain each player's opted-in name, country, best score, level, badge, equipped effect, short bio, and banner. Likes are stored as one-time votes at `scores/{targetUid}/likesBy/{likerUid}`. Private account profile records live under `users/{uid}`. Turning off leaderboard visibility removes that player's public score row.
+
+`firebase.json`, `.firebaserc`, and `database.rules.json` configure the project's database rules. The rules let signed-in (including anonymous-auth) players read public scores, only let each player write their own score/profile, and let an authenticated player add one like vote to someone else's public row. Review and deploy them from this project directory with `firebase deploy --only database` after signing in to the Firebase CLI. They are included in the project ZIP; this workflow does not deploy rules to Firebase automatically.
+

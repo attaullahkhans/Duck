@@ -106,7 +106,7 @@ jobs:
       - name: Package source with signed release files
         run: |
           mkdir -p package/.github/workflows
-          cp index.html duck.png icon-only.png icon-foreground.png icon-background.png splash.png google-services.json package.json capacitor.config.json ducktrail-native-config.js admob-config.js native-auth-entry.js admob-entry.js local-notifications-entry.js build.yml FIREBASE-GOOGLE-SETUP.md ADS_SETUP.md PLAY-STORE-RELEASE.md README-PHONE-STEPS.txt release/Ducktrail.aab release/Ducktrail.apk package/
+          cp index.html duck.png icon-only.png icon-foreground.png icon-background.png splash.png google-services.json firebase.json database.rules.json .firebaserc package.json capacitor.config.json ducktrail-native-config.js admob-config.js native-auth-entry.js admob-entry.js local-notifications-entry.js build.yml FIREBASE-GOOGLE-SETUP.md ADS_SETUP.md PLAY-STORE-RELEASE.md README-PHONE-STEPS.txt release/Ducktrail.aab release/Ducktrail.apk package/
           cp .github/workflows/build.yml .github/workflows/play-store.yml package/.github/workflows/
           (cd package && zip -qr ../release/Ducktrail-Project-with-APK-and-AAB.zip .)
       - uses: actions/upload-artifact@v6
