@@ -27,7 +27,7 @@ jobs:
           for f in icon-only.png icon-foreground.png icon-background.png splash.png; do if [ -f "$f" ]; then cp "$f" assets/; fi; done
           if [ -f assets/splash.png ]; then cp assets/splash.png assets/splash-dark.png; fi
           cat > package.json <<'JSON'
-          {"name":"ducktrail","version":"1.0.0","private":true,"dependencies":{"@capacitor-community/admob":"^6.0.0","@capacitor-firebase/authentication":"^6.0.0","firebase":"^10.9.0","@capacitor/android":"^6.0.0","@capacitor/app":"^6.0.0","@capacitor/core":"^6.0.0"},"devDependencies":{"@capacitor/assets":"^3.0.5","@capacitor/cli":"^6.0.0","esbuild":"^0.24.0"}}
+          {"name":"ducktrail","version":"1.0.0","private":true,"dependencies":{"@capacitor-community/admob":"^6.0.0","@capacitor-firebase/authentication":"^6.0.0","@capacitor/local-notifications":"^6.0.0","firebase":"^10.9.0","@capacitor/android":"^6.0.0","@capacitor/app":"^6.0.0","@capacitor/core":"^6.0.0"},"devDependencies":{"@capacitor/assets":"^3.0.5","@capacitor/cli":"^6.0.0","esbuild":"^0.24.0"}}
           JSON
           cat > capacitor.config.json <<'JSON'
           {"appId":"com.ducktrail.game","appName":"Ducktrail","webDir":"www","backgroundColor":"#4a22a8","plugins":{"FirebaseAuthentication":{"providers":["google.com"],"skipNativeAuth":true}}}
@@ -36,6 +36,7 @@ jobs:
           npx cap add android
           npx esbuild native-auth-entry.js --bundle --platform=browser --format=iife --outfile=www/capacitor-firebase-authentication.js
           npx esbuild admob-entry.js --bundle --platform=browser --format=iife --outfile=www/admob-plugin.js
+          npx esbuild local-notifications-entry.js --bundle --platform=browser --format=iife --outfile=www/local-notifications.js
           if [ -f google-services.json ]; then
             cp google-services.json android/app/google-services.json
             sed -i "/classpath 'com.android.tools.build:gradle:/a\\        classpath 'com.google.gms:google-services:4.4.2'" android/build.gradle
@@ -53,14 +54,6 @@ jobs:
           PKG=$(grep '^package' $F)
           printf '%s\nimport com.getcapacitor.BridgeActivity;\npublic class MainActivity extends BridgeActivity {\n  @Override public void onStart() {\n    super.onStart();\n    getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);\n  }\n}\n' "$PKG" > $F
           npx capacitor-assets generate --android || true
-          R=android/app/src/main/res
-          mkdir -p "$R/drawable" "$R/mipmap-anydpi" "$R/mipmap-anydpi-v26" "$R/values"
-          cp android-icon/ic_duck_icon_foreground.xml "$R/drawable/"
-          cp android-icon/ducktrail_launcher_colors.xml "$R/values/"
-          cp android-icon/ic_duck_icon_legacy.xml "$R/mipmap-anydpi/ic_launcher.xml"
-          cp android-icon/ic_duck_icon_legacy.xml "$R/mipmap-anydpi/ic_launcher_round.xml"
-          cp android-icon/ic_launcher.xml "$R/mipmap-anydpi-v26/ic_launcher.xml"
-          cp android-icon/ic_launcher.xml "$R/mipmap-anydpi-v26/ic_launcher_round.xml"
           npx cap sync android
           cd android
           chmod +x gradlew
