@@ -33,3 +33,5 @@ The package name is `com.ducktrail.game`. Register the upload-key SHA-1 in Fireb
 
 The workflow prepares signed release files; it does not submit the app to Play Console. Store listing, account declarations, reviews, signing enrollment, and AdMob approval must be completed in your accounts.
 
+The Android launcher icon uses the vector assets in android-icon/; the web game continues using duck.png and its in-game duck art.
+

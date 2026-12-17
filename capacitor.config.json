@@ -1,0 +1,2 @@
+{"appId":"com.ducktrail.game","appName":"Ducktrail","webDir":"www","backgroundColor":"#4a22a8","plugins":{"FirebaseAuthentication":{"providers":["google.com"],"skipNativeAuth":true}}}
+
