@@ -18,6 +18,31 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid"
       }
+    },
+    "referrals": {
+      "$owner": {
+        ".read": "auth != null && auth.uid === $owner",
+        "claims": {
+          "$invitee": {
+            ".read": "auth != null && (auth.uid === $owner || auth.uid === $invitee)",
+            ".write": "auth != null && auth.uid === $invitee && $invitee !== $owner && !data.exists()",
+            ".validate": "newData.val() === true"
+          }
+        }
+      }
+    },
+    "events": {
+      ".read": "auth != null",
+      "keys": {
+        "$code": {
+          "claims": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists()",
+              ".validate": "newData.val() === true"
+            }
+          }
+        }
+      }
     }
   }
 }
