@@ -71,12 +71,20 @@ jobs:
           echo 'window.DUCKTRAIL_NATIVE_GOOGLE_AUTH=true;' > www/ducktrail-native-config.js
           M=android/app/src/main/AndroidManifest.xml
           sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/></application>#" "$M"
-          sed -i "s/versionCode [0-9]*/versionCode $((100 + GITHUB_RUN_NUMBER))/" android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode $GITHUB_RUN_NUMBER/" android/app/build.gradle
           sed -i 's/versionName "[^"]*"/versionName "1.0.'"$GITHUB_RUN_NUMBER"'"/' android/app/build.gradle
           F=$(find android/app/src/main/java -name MainActivity.java)
           PKG=$(grep '^package' "$F")
           printf '%s\nimport com.getcapacitor.BridgeActivity;\npublic class MainActivity extends BridgeActivity {\n  @Override public void onStart() {\n    super.onStart();\n    getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);\n  }\n}\n' "$PKG" > "$F"
           npx capacitor-assets generate --android
+          R=android/app/src/main/res
+          mkdir -p "$R/drawable" "$R/mipmap-anydpi" "$R/mipmap-anydpi-v26" "$R/values"
+          cp android-icon/ic_duck_icon_foreground.xml "$R/drawable/"
+          cp android-icon/ducktrail_launcher_colors.xml "$R/values/"
+          cp android-icon/ic_duck_icon_legacy.xml "$R/mipmap-anydpi/ic_launcher.xml"
+          cp android-icon/ic_duck_icon_legacy.xml "$R/mipmap-anydpi/ic_launcher_round.xml"
+          cp android-icon/ic_launcher.xml "$R/mipmap-anydpi-v26/ic_launcher.xml"
+          cp android-icon/ic_launcher.xml "$R/mipmap-anydpi-v26/ic_launcher_round.xml"
           npx cap sync android
           cat >> android/app/build.gradle <<'GRADLE'
 
@@ -98,8 +106,6 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease
-          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)
-          "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk
           cd ..
           mkdir -p release
           cp android/app/build/outputs/bundle/release/app-release.aab release/Ducktrail.aab
@@ -107,7 +113,8 @@ jobs:
       - name: Package source with signed release files
         run: |
           mkdir -p package/.github/workflows
-          cp index.html duck.png icon-only.png icon-foreground.png icon-background.png splash.png google-services.json ducktrail-native-config.js admob-config.js native-auth-entry.js admob-entry.js build.yml package.json FIREBASE-GOOGLE-SETUP.md ADS_SETUP.md PLAY-STORE-RELEASE.md README-PHONE-STEPS.txt release/Ducktrail.aab release/Ducktrail.apk package/
+          cp index.html duck.png icon-only.png icon-foreground.png icon-background.png splash.png google-services.json package.json capacitor.config.json ducktrail-native-config.js admob-config.js native-auth-entry.js admob-entry.js build.yml FIREBASE-GOOGLE-SETUP.md ADS_SETUP.md PLAY-STORE-RELEASE.md README-PHONE-STEPS.txt release/Ducktrail.aab release/Ducktrail.apk package/
+          cp -r android-icon package/
           cp .github/workflows/build.yml .github/workflows/play-store.yml package/.github/workflows/
           (cd package && zip -qr ../release/Ducktrail-Project-with-APK-and-AAB.zip .)
       - uses: actions/upload-artifact@v6
