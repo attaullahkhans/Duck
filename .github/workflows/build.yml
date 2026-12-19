@@ -66,10 +66,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          mkdir -p release/package/.github/workflows
+          cp index.html duck.png icon-only.png icon-foreground.png icon-background.png splash.png \
+            google-services.json firebase.json database.rules.json .firebaserc package.json \
+            capacitor.config.json ducktrail-native-config.js admob-config.js native-auth-entry.js \
+            admob-entry.js local-notifications-entry.js build.yml ADS_SETUP.md FIREBASE-GOOGLE-SETUP.md \
+            PLAY-STORE-RELEASE.md README-PHONE-STEPS.txt README.md release/package/
+          cp -R android-icon release/package/android-icon
+          cp .github/workflows/build.yml .github/workflows/play-store.yml release/package/.github/workflows/
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/package/Ducktrail-Test.apk
+          (cd release/package && zip -qr ../Ducktrail-Project-with-Test-APK.zip .)
           gh release create "ducktrail-test-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" \
             android/app/build/outputs/apk/debug/app-debug.apk \
+            release/Ducktrail-Project-with-Test-APK.zip \
             --repo "$GITHUB_REPOSITORY" \
             --title "Ducktrail test APK ${GITHUB_RUN_NUMBER}" \
-            --notes "Android test build. Uses Google's demo ad units; not a Play Store release." \
+            --notes "Android test build and source ZIP. Uses Google's demo ad units; not a signed Play Store release." \
             --prerelease
 
