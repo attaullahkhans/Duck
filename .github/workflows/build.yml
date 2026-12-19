@@ -58,6 +58,9 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+      - name: Print test APK signing certificate fingerprints
+        run: |
+          keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | sed -n -E '/SHA1:/p;/SHA256:/p'
       - uses: actions/upload-artifact@v6
         with:
           name: Ducktrail-Test-APK
