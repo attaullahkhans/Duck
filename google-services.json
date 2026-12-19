@@ -15,6 +15,30 @@
       },
       "oauth_client": [
         {
+          "client_id": "202119808234-1d2v0evf0dp443708q271jao42qtjb1o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ducktrail.game",
+            "certificate_hash": "5e09b68d63072ba685be5c2a29463751e530f15a"
+          }
+        },
+        {
+          "client_id": "202119808234-q153sd5a9jctcda19kedr4pag19a469n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ducktrail.game",
+            "certificate_hash": "de551d2ed716f76f9cf3ae5dbc016f102af6e026"
+          }
+        },
+        {
+          "client_id": "202119808234-qgoo5j3lvbq5cg0fd43v1745e9c1appb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ducktrail.game",
+            "certificate_hash": "1d3a975cf799f3bde71d953834e46ab70ed7560d"
+          }
+        },
+        {
           "client_id": "202119808234-gi1jmeshkhbcq893293crn4kq0jh7c4k.apps.googleusercontent.com",
           "client_type": 3
         }
