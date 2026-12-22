@@ -103,6 +103,10 @@ jobs:
           mkdir -p release
           cp android/app/build/outputs/bundle/release/app-release.aab release/Ducktrail.aab
           cp android/app/build/outputs/apk/release/app-release.apk release/Ducktrail.apk
+      - name: Print signed release APK certificate fingerprints
+        run: |
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n1)
+          "$APKSIGNER" verify --print-certs release/Ducktrail.apk
       - name: Package source with signed release files
         run: |
           mkdir -p package/.github/workflows
