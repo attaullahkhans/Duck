@@ -2,12 +2,14 @@
   "rules": {
     "scores": {
       ".read": "auth != null",
-      ".indexOn": ["s"],
+      ".indexOn": [
+        "s"
+      ],
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
         "likesBy": {
           "$liker": {
-            ".write": "auth != null && auth.uid === $liker && $uid !== auth.uid && !data.exists()",
+            ".write": "auth != null && auth.uid === $liker && $uid !== auth.uid && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists()",
             ".validate": "newData.val() === true"
           }
         }
